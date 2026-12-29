@@ -33,7 +33,7 @@ with v as (
     'جدول التطعيمات الإجبارية للأطفال – وزارة الصحة والسكان المصرية (2026)',
     'Egypt compulsory childhood vaccination schedule, Ministry of Health and Population (2026)',
     'https://www.mohp.gov.eg',
-    'بانتظار مراجعة مختص صحي. تطعيمات المدرسة تُعطى حسب الصف، فمواعيدها هنا تقريبية. اسأل طبيبك عن التطعيمات الإضافية مثل الروتا والمكورات الرئوية.',
+    'لسه محتاج مراجعة من مختص صحي. تطعيمات المدرسة بتتاخد حسب السنة الدراسية، فمواعيدها هنا تقريبية. اسأل الدكتور عن التطعيمات الإضافية زي الروتا والمكورات الرئوية.',
     'Pending review by a health professional. School vaccines are given by grade, so their dates here are approximate. Ask your doctor about extra vaccines such as rotavirus and pneumococcal.',
     true,
     now()

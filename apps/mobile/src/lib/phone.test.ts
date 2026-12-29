@@ -36,6 +36,6 @@ test('age labels use the right Arabic plural', () => {
   assert.equal(ageLabel('2020-11-21', 'ar', today), '6 سنين');
   assert.equal(ageLabel('2024-09-21', 'ar', today), 'سنتين وشهرين');
   assert.equal(ageLabel('2025-10-21', 'ar', today), 'سنة وشهر');
-  assert.equal(ageLabel('2026-11-10', 'ar', today), 'حديث الولادة');
+  assert.equal(ageLabel('2026-11-10', 'ar', today), 'لسه مولود');
   assert.equal(ageLabel('2025-08-21', 'en', today), '1 year 3 months');
 });
