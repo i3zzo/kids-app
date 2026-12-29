@@ -6,9 +6,9 @@ select plan(33);
 
 -- Three parents: Amal (family A owner), Badr (will join A), Sara (family S).
 insert into auth.users (id, phone, aud, role) values
-  ('11111111-1111-1111-1111-111111111111', '96599990001', 'authenticated', 'authenticated'),
-  ('22222222-2222-2222-2222-222222222222', '96599990002', 'authenticated', 'authenticated'),
-  ('33333333-3333-3333-3333-333333333333', '96599990003', 'authenticated', 'authenticated');
+  ('11111111-1111-1111-1111-111111111111', '201099990001', 'authenticated', 'authenticated'),
+  ('22222222-2222-2222-2222-222222222222', '201099990002', 'authenticated', 'authenticated'),
+  ('33333333-3333-3333-3333-333333333333', '201099990003', 'authenticated', 'authenticated');
 
 select ok((select count(*) from public.profiles where id in ('11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','33333333-3333-3333-3333-333333333333')) = 3, 'a profile is created for each new user');
 
@@ -38,12 +38,12 @@ insert into public.children (family_id, first_name, birth_date, gender)
 values (public.my_family_id(), 'Noor', current_date - 70, 'girl');
 
 select ok((select count(*) from public.child_vaccinations) > 20,
-  'adding a child generates the MOH vaccination schedule');
+  'adding a child generates the vaccination schedule');
 select is((select count(*)::int from public.child_vaccinations cv join public.vaccine_doses d on d.id = cv.dose_id
-           where d.only_gender = 'girl'), 1, 'girl-only doses are included for a girl');
+           where d.vaccine_code = 'IPV'), 3, 'three injected polio doses');
 select is((select due_date from public.child_vaccinations cv join public.vaccine_doses d on d.id = cv.dose_id
-           where d.vaccine_code = 'BCG'), (current_date - 70 + interval '3 months')::date,
-  'BCG is due at the end of the 3rd month');
+           where d.vaccine_code = 'BCG'), current_date - 70,
+  'BCG is due at birth');
 
 select throws_ok($$ insert into public.children (family_id, first_name, birth_date, gender)
   values (public.my_family_id(), 'Future', current_date + 3, 'boy') $$, '22023', null,
@@ -120,7 +120,7 @@ select throws_ok(format('select public.accept_family_invite(%L)', (select code f
 -- ---------------------------------------------------------------- anonymous visitor
 select pg_temp.logout();
 select throws_ok($$ select count(*) from public.children $$, '42501', null, 'visitors cannot read children at all');
-select ok((select count(*) from public.vaccine_doses) > 20, 'visitors can read the public MOH schedule');
+select ok((select count(*) from public.vaccine_doses) > 20, 'visitors can read the public vaccination schedule');
 
 select * from finish();
 rollback;

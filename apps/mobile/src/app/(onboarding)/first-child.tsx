@@ -1,5 +1,5 @@
 // Last onboarding step: add the first child. The database creates the
-// child's MOH vaccination schedule straight away.
+// child's vaccination schedule straight away.
 import { useRef } from 'react';
 import { View } from 'react-native';
 import { ChildForm } from '@/components/ChildForm';

@@ -36,7 +36,7 @@ export default function Vaccines() {
     load();
   }
   async function markReviewed(id: string) {
-    if (!confirm('Confirm you have checked every dose against the current MOH schedule.')) return;
+    if (!confirm('Confirm you have checked every dose against the current Ministry of Health and Population schedule.')) return;
     const { error } = await supabase.rpc('mark_schedule_reviewed', { version: id });
     setMsg(error ? errorText(error) : 'Marked as checked.');
     load();

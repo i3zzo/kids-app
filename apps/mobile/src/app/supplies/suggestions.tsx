@@ -87,7 +87,7 @@ export default function Suggestions() {
                   {hint ? <Txt style={s.is_formula ? { fontWeight: '600' } : { color: colors.muted }}>{hint}</Txt> : null}
                   {brands.length ? (
                     <Muted>
-                      {t.brandsInKuwait}: {brands.map((b) => (locale === 'ar' ? b.name_ar : b.name_en)).sort((a, b) => a.localeCompare(b, locale)).join(locale === 'ar' ? '، ' : ', ')}
+                      {t.brandsInEgypt}: {brands.map((b) => (locale === 'ar' ? b.name_ar : b.name_en)).sort((a, b) => a.localeCompare(b, locale)).join(locale === 'ar' ? '، ' : ', ')}
                     </Muted>
                   ) : null}
                 </Card>

@@ -14,17 +14,17 @@
 import { randomInt } from 'node:crypto';
 
 const count = Math.min(Math.max(Number(process.argv[2] ?? 20), 1), 99);
-// +965 5000 01NN. Local development already uses 5000 0001-0003 (config.toml),
-// so these never clash with it. Kuwaiti format, so the sign-up rule
+// 010 0000 01NN. Local development already uses 010 0000 0001-0003 (config.toml),
+// so these never clash with it. Egyptian format, so the sign-up rule
 // (hook_before_user_created) accepts them.
 const rows = [];
 for (let i = 1; i <= count; i++) {
-  const local = `500001${String(i).padStart(2, '0')}`;
-  rows.push({ tester: `Tester ${i}`, local, e164: `965${local}`, code: String(randomInt(0, 1_000_000)).padStart(6, '0') });
+  const local = `010000001${String(i).padStart(2, '0')}`;
+  rows.push({ tester: `Tester ${i}`, local, e164: `20${local.slice(1)}`, code: String(randomInt(0, 1_000_000)).padStart(6, '0') });
 }
 
 console.log('tester,number_to_type,code');
-for (const r of rows) console.log(`${r.tester},${r.local.slice(0, 4)} ${r.local.slice(4)},${r.code}`);
+for (const r of rows) console.log(`${r.tester},${r.local.slice(0, 3)} ${r.local.slice(3, 7)} ${r.local.slice(7)},${r.code}`);
 
 console.error('\nPaste this into Supabase > Authentication > Sign In / Providers > Phone > Test Phone Numbers and OTPs:\n');
 console.error(rows.map((r) => `${r.e164}=${r.code}`).join(','));

@@ -228,7 +228,7 @@ web3 = 30
 [auth.email]
 # Allow/disallow the email provider. When false, users can't sign up or sign in with email.
 # To block new signups only, set enable_signup = false under [auth] instead.
-# Yahal signs parents in with their mobile number only (see docs/BUILD-PLAN.md).
+# The app signs parents in with their mobile number only (see docs/BUILD-PLAN.md).
 enabled = false
 # If enabled, a user will be required to confirm any email change on both the old, and new email
 # addresses. If disabled, only the new email is required to confirm.
@@ -275,18 +275,18 @@ enabled = true
 # If enabled, users need to confirm their phone number before signing in.
 enable_confirmations = false
 # Template for sending OTP to users
-template = "رمز ياهل: {{ .Code }} / Yahal code: {{ .Code }}"
+template = "رمز صغنن: {{ .Code }} / Soghanan code: {{ .Code }}"
 # Controls the minimum amount of time that must pass before sending another sms otp.
 max_frequency = "5s"
 
 # Use pre-defined map of phone number to OTP for testing.
 # Keys are the phone number with country code and without the + prefix.
-# LOCAL DEVELOPMENT ONLY: these fake Kuwaiti numbers always accept code 123456,
+# LOCAL DEVELOPMENT ONLY: these fake Egyptian numbers always accept code 123456,
 # so you can sign in without a real SMS provider. Never use this in production.
 [auth.sms.test_otp]
-96550000001 = "123456"
-96550000002 = "123456"
-96550000003 = "123456"
+201000000001 = "123456"
+201000000002 = "123456"
+201000000003 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]
@@ -296,7 +296,7 @@ max_frequency = "5s"
 # inactivity_timeout = "8h"
 
 # This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
-# Yahal: only Kuwaiti mobile numbers may create an account (checked on the server).
+# Only Egyptian mobile numbers may create an account (checked on the server).
 [auth.hook.before_user_created]
 enabled = true
 uri = "pg-functions://postgres/public/hook_before_user_created"
@@ -332,7 +332,7 @@ verify_enabled = false
 enroll_enabled = false
 verify_enabled = false
 otp_length = 6
-template = "رمز ياهل: {{ .Code }} / Yahal code: {{ .Code }}"
+template = "رمز صغنن: {{ .Code }} / Soghanan code: {{ .Code }}"
 max_frequency = "5s"
 
 # Configure MFA via WebAuthn

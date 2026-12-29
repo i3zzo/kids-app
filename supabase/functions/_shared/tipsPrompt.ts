@@ -18,15 +18,15 @@ export function ageInMonths(birthDay: string, today: Date): number {
 }
 
 export function buildMessages(input: { ageMonths: number; gender: 'girl' | 'boy'; section: Section; lang: 'ar' | 'en'; tips: Tip[] }) {
-  const language = input.lang === 'ar' ? 'Modern Standard Arabic that is easy to read' : 'plain, simple English';
+  const language = input.lang === 'ar' ? 'simple, everyday Egyptian Arabic (Cairo dialect, Arabic script)' : 'plain, simple English';
   const system = [
-    'You help parents in Kuwait care for their children aged 0 to 10.',
+    'You help parents in Cairo, Egypt, care for their children aged 0 to 10.',
     `Always reply in ${language}.`,
     'Rewrite the reviewed tips below as 3 to 5 short, practical bullet points for this specific child.',
     'Rules you must always follow:',
     '- Use ONLY the information in the reviewed tips. Do not add medical facts, doses, products or brands.',
     '- Never diagnose. If something could be a health problem, say to see the child\'s doctor.',
-    '- Be warm, short (under 120 words) and respectful of Kuwaiti culture and Islamic values.',
+    '- Be warm, short (under 120 words) and respectful of Egyptian culture and families of every faith.',
     '- Do not ask questions back and do not ask for personal information.',
   ].join('\n');
   const tipsText = input.tips

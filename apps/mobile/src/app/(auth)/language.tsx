@@ -1,4 +1,5 @@
 // First launch: pick Arabic or English.
+import { APP_NAME } from '@/lib/brand';
 import { router } from 'expo-router';
 import { Image, View } from 'react-native';
 import { Button, Screen, Title, Txt } from '@/components/ui';
@@ -14,8 +15,8 @@ export default function Language() {
   return (
     <Screen>
       <View style={{ alignItems: 'center', gap: space.md, marginTop: space.xxl }}>
-        <Image source={require('../../../assets/logo.webp')} style={{ width: 112, height: 112, borderRadius: 28 }} accessibilityIgnoresInvertColors alt="Yahal" />
-        <Title>ياهل · Yahal</Title>
+        <Image source={require('../../../assets/logo.webp')} style={{ width: 112, height: 112, borderRadius: 28 }} accessibilityIgnoresInvertColors alt={APP_NAME.en} />
+        <Title>{`${APP_NAME.ar} · ${APP_NAME.en}`}</Title>
         <Txt style={{ textAlign: 'center' }}>{t.chooseLanguage} · Choose your language</Txt>
       </View>
       <Button title="العربية" onPress={() => pick('ar')} testID="lang-ar" />

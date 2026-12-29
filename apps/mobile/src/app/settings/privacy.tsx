@@ -1,6 +1,7 @@
 // Privacy and your data: read the notice, download everything we keep, or
 // delete the account for good. The database decides what's in the file and
 // what gets deleted (export_my_data, delete_my_account); this screen only asks.
+import { APP_NAME } from '@/lib/brand';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Share } from 'react-native';
@@ -24,7 +25,7 @@ export default function PrivacySettings() {
     setError(null);
     try {
       const json = JSON.stringify(await exportMyData(), null, 2);
-      const name = `yahal-data-${new Date().toISOString().slice(0, 10)}.json`;
+      const name = `${APP_NAME.en.toLowerCase()}-data-${new Date().toISOString().slice(0, 10)}.json`;
       if (Platform.OS === 'web') {
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));

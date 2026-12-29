@@ -10,8 +10,8 @@ select is((select count(*)::int from public.tips where for_needs = '{}' and 7 be
 reset role;
 
 insert into auth.users (id, phone, aud, role) values
-  ('cccccccc-0000-0000-0000-000000000001', '96599990031', 'authenticated', 'authenticated'),
-  ('cccccccc-0000-0000-0000-000000000002', '96599990032', 'authenticated', 'authenticated');
+  ('cccccccc-0000-0000-0000-000000000001', '201099990031', 'authenticated', 'authenticated'),
+  ('cccccccc-0000-0000-0000-000000000002', '201099990032', 'authenticated', 'authenticated');
 insert into public.staff (user_id, role, display_name) values ('cccccccc-0000-0000-0000-000000000001', 'editor', 'Ed');
 
 select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-0000-0000-000000000001","role":"authenticated"}', true);

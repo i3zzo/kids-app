@@ -5,9 +5,9 @@ create extension if not exists pgtap with schema extensions;
 select plan(22);
 
 insert into auth.users (id, phone, aud, role) values
-  ('a2000000-0000-0000-0000-000000000001', '96599992001', 'authenticated', 'authenticated'),  -- owner
-  ('a2000000-0000-0000-0000-000000000002', '96599992002', 'authenticated', 'authenticated'),  -- co-parent
-  ('a2000000-0000-0000-0000-000000000003', '96599992003', 'authenticated', 'authenticated');  -- other family
+  ('a2000000-0000-0000-0000-000000000001', '201099992001', 'authenticated', 'authenticated'),  -- owner
+  ('a2000000-0000-0000-0000-000000000002', '201099992002', 'authenticated', 'authenticated'),  -- co-parent
+  ('a2000000-0000-0000-0000-000000000003', '201099992003', 'authenticated', 'authenticated');  -- other family
 
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"a2000000-0000-0000-0000-000000000001","role":"authenticated"}', true);
@@ -17,7 +17,7 @@ insert into public.children (family_id, first_name, birth_date, gender) values
   (public.my_family_id(), 'Omar', current_date - 1300, 'boy');
 create temp table kid on commit drop as select first_name, id, family_id from public.children;
 grant select on kid to authenticated;
-select lives_ok($$ insert into public.child_support (child_id, family_id, needs, notes, has_pada_card)
+select lives_ok($$ insert into public.child_support (child_id, family_id, needs, notes, has_disability_card)
   values ((select id from kid where first_name = 'Sara'), public.my_family_id(), '{autism,speech}', 'Loves trains', true) $$,
   'a parent can save their child''s support profile');
 select throws_ok($$ insert into public.child_support (child_id, family_id, needs)

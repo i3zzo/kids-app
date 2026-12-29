@@ -26,7 +26,7 @@ export function addDays(d: Date, n: number): Date {
   return r;
 }
 
-/** First and last visible day of a month grid (weeks start on Sunday, as in Kuwait). */
+/** First and last visible day of a month grid (weeks start on Sunday, like Egypt's school and work week). */
 export function monthGrid(year: number, month: number): Date[] {
   const first = new Date(year, month, 1);
   const start = addDays(first, -first.getDay());
@@ -50,13 +50,13 @@ export function maxBirthAgeDay(today = new Date()): string {
   return toDay(addDays(d, 1));
 }
 
-/** "1 year 3 months" / "سنة و3 أشهر", with correct Arabic plural forms. */
+/** "1 year 3 months" / "سنة و3 شهور", with correct Arabic plural forms. */
 export function ageLabel(birthDay: string, locale: 'ar' | 'en', today = new Date()): string {
   const { years, months } = ageParts(birthDay, today);
   if (locale === 'ar') {
-    const y = years === 0 ? '' : years === 1 ? 'سنة' : years === 2 ? 'سنتان' : years <= 10 ? `${years} سنوات` : `${years} سنة`;
-    const m = months === 0 ? '' : months === 1 ? 'شهر' : months === 2 ? 'شهران' : months <= 10 ? `${months} أشهر` : `${months} شهراً`;
-    if (!y && !m) return 'حديث الولادة';
+    const y = years === 0 ? '' : years === 1 ? 'سنة' : years === 2 ? 'سنتين' : years <= 10 ? `${years} سنين` : `${years} سنة`;
+    const m = months === 0 ? '' : months === 1 ? 'شهر' : months === 2 ? 'شهرين' : months <= 10 ? `${months} شهور` : `${months} شهر`;
+    if (!y && !m) return 'لسه مولود';
     return [y, m].filter(Boolean).join(' و');
   }
   const y = years === 0 ? '' : `${years} ${years === 1 ? 'year' : 'years'}`;

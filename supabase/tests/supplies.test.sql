@@ -4,8 +4,8 @@ create extension if not exists pgtap with schema extensions;
 select plan(14);
 
 insert into auth.users (id, phone, aud, role) values
-  ('88888888-8888-8888-8888-888888888888', '96599990008', 'authenticated', 'authenticated'),
-  ('99999999-9999-9999-9999-999999999999', '96599990009', 'authenticated', 'authenticated');
+  ('88888888-8888-8888-8888-888888888888', '201099990008', 'authenticated', 'authenticated'),
+  ('99999999-9999-9999-9999-999999999999', '201099990009', 'authenticated', 'authenticated');
 
 -- Hind: family with a 4-month-old girl
 select set_config('request.jwt.claims', '{"sub":"88888888-8888-8888-8888-888888888888","role":"authenticated"}', true);
@@ -43,7 +43,7 @@ select is((select count(*)::int from public.supply_items), 0, 'another family ca
 select throws_ok($$ insert into public.supply_items (family_id, child_id, category, name) select family_id, child_id, 'health', 'x' from hind $$,
   '42501', null, 'another family cannot add to them, even with the ids');
 
--- Reminder: Hind's item runs low; after 18:00 Kuwait time one reminder per child per day
+-- Reminder: Hind's item runs low; after 18:00 Cairo time one reminder per child per day
 select set_config('request.jwt.claims', '{"sub":"88888888-8888-8888-8888-888888888888","role":"authenticated"}', true);
 update public.supply_items set quantity = 0;
 select public.register_device('ExponentPushToken[hind1]', 'ios', 'en');
@@ -51,8 +51,8 @@ reset role;
 -- The real cron job may already have run today on this database.
 delete from public.job_runs where job = 'supply_low';
 select is(public.queue_supply_reminders(),
-  case when (now() at time zone 'Asia/Kuwait')::time >= '18:00' then 1 else 0 end,
-  'one low-supply reminder per parent per child, after 18:00 Kuwait time');
+  case when (now() at time zone 'Africa/Cairo')::time >= '18:00' then 1 else 0 end,
+  'one low-supply reminder per parent per child, after 18:00 Cairo time');
 select is(public.queue_supply_reminders(), 0, 'not sent twice on the same day');
 
 select * from finish();

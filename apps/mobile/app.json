@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Yahal · ياهل",
-    "slug": "yahal",
+    "name": "Soghanan · صغنن",
+    "slug": "soghanan",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "kw.yahal.app",
+      "bundleIdentifier": "com.soghanan.app",
       "infoPlist": {
         "CFBundleLocalizations": [
           "ar",
@@ -99,7 +99,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "kw.yahal.app",
+      "package": "com.soghanan.app",
       "allowBackup": false,
       "permissions": [
         "INTERNET"
@@ -155,11 +155,11 @@
         }
       ]
     ],
-    "scheme": "yahal",
+    "scheme": "soghanan",
     "experiments": {
       "typedRoutes": false
     },
-    "description": "Organise your children's calendar, vaccinations, supplies and paperwork in Kuwait, in Arabic and English.",
+    "description": "Organise your children's calendar, vaccinations, supplies and paperwork in Cairo, in Arabic and English.",
     "runtimeVersion": {
       "policy": "appVersion"
     }

@@ -3,15 +3,15 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(14);
 
--- Phone hook: only Kuwaiti mobiles may sign up
-select is(public.hook_before_user_created('{"user":{"phone":"96550000001"}}'), '{}'::jsonb, 'Kuwaiti mobile allowed');
-select ok(public.hook_before_user_created('{"user":{"phone":"447700900123"}}') ? 'error', 'UK number refused');
-select ok(public.hook_before_user_created('{"user":{"phone":"96522223333"}}') ? 'error', 'Kuwaiti landline refused');
+-- Phone hook: only Egyptian mobiles may sign up
+select is(public.hook_before_user_created('{"user":{"phone":"201000000001"}}'), '{}'::jsonb, 'Egyptian mobile allowed');
+select ok(public.hook_before_user_created('{"user":{"phone":"96550000001"}}') ? 'error', 'Kuwaiti number refused');
+select ok(public.hook_before_user_created('{"user":{"phone":"20223456789"}}') ? 'error', 'Egyptian landline refused');
 select ok(public.hook_before_user_created('{"user":{"email":"a@b.c"}}') ? 'error', 'email sign-up refused');
 
 insert into auth.users (id, phone, aud, role) values
-  ('44444444-4444-4444-4444-444444444444', '96599990004', 'authenticated', 'authenticated'),
-  ('55555555-5555-5555-5555-555555555555', '96599990005', 'authenticated', 'authenticated');
+  ('44444444-4444-4444-4444-444444444444', '201099990004', 'authenticated', 'authenticated'),
+  ('55555555-5555-5555-5555-555555555555', '201099990005', 'authenticated', 'authenticated');
 
 select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);
 set local role authenticated;

@@ -1,5 +1,5 @@
 // The medical disclaimer shown on every health screen (PRD 10.3), with
-// Kuwait's emergency number.
+// Egypt's ambulance number.
 import { Muted } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
 

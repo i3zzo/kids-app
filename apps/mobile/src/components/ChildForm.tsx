@@ -1,5 +1,5 @@
 // The form for adding or editing a child. Basic data only — by design there is
-// no field for civil ID or passport numbers. The special needs part is
+// no field for national ID or passport numbers. The special needs part is
 // optional and private to the family (see lib/api saveChildSupport).
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -33,7 +33,7 @@ export function ChildForm({
   const support0 = initialSupport ?? EMPTY_SUPPORT;
   const [needs, setNeeds] = useState<Need[]>(support0.needs);
   const [notes, setNotes] = useState(support0.notes ?? '');
-  const [pada, setPada] = useState<boolean | null>(support0.has_pada_card);
+  const [card, setCard] = useState<boolean | null>(support0.has_disability_card);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -53,7 +53,7 @@ export function ChildForm({
       await onSubmit(
         { first_name: name, birth_date: toDay(birth), gender, nationality_group: nat, color },
         // with no needs picked, the note and card answer (hidden) are cleared too
-        needs.length ? { needs: NEEDS.filter((n) => needs.includes(n)), notes: cleanNotes, has_pada_card: pada } : EMPTY_SUPPORT,
+        needs.length ? { needs: NEEDS.filter((n) => needs.includes(n)), notes: cleanNotes, has_disability_card: card } : EMPTY_SUPPORT,
       );
     } catch (e) {
       setError(isSignedOutError((e as { code?: string }).code) ? t.accountGone : t.somethingWrong);
@@ -80,8 +80,8 @@ export function ChildForm({
         value={nat}
         onChange={(v) => setNat(v === nat ? null : v)}
         options={[
-          { value: 'kuwaiti', label: t.kuwaiti },
-          { value: 'gcc', label: t.gcc },
+          { value: 'egyptian', label: t.egyptian },
+          { value: 'arab', label: t.arab },
           { value: 'other', label: t.other },
         ]}
       />
@@ -95,9 +95,9 @@ export function ChildForm({
           <>
             <Field label={t.supportNotes} value={notes} onChangeText={setNotes} maxLength={300} autoComplete="off" testID="child-support-notes" />
             <Choice
-              label={t.hasPadaCard}
-              value={pada === null ? null : pada ? 'yes' : 'no'}
-              onChange={(v) => setPada(pada === (v === 'yes') ? null : v === 'yes')}
+              label={t.hasDisabilityCard}
+              value={card === null ? null : card ? 'yes' : 'no'}
+              onChange={(v) => setCard(card === (v === 'yes') ? null : v === 'yes')}
               options={[
                 { value: 'yes', label: t.yes },
                 { value: 'no', label: t.no },
