@@ -68,7 +68,7 @@ npm install
 npx expo start              # press "w" for web, or scan the QR code with Expo Go
 ```
 
-Sign in with the test number **5000 0001** (or 5000 0002 / 5000 0003) and the
+Sign in with the test number **010 0000 0001** (or 010 0000 0002 / 010 0000 0003) and the
 code **123456**. Test numbers only work on the local server; no SMS is sent.
 
 ### Checks
