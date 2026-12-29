@@ -10,7 +10,7 @@ select setseed(0.42);
 
 -- Parents: 20,000 owners + 10,000 co-parents (the profile trigger runs for each)
 insert into auth.users (id, phone, aud, role)
-select ('00000000-0000-4000-8000-' || lpad(to_hex(n), 12, '0'))::uuid, '9656' || lpad(n::text, 7, '0'), 'authenticated', 'authenticated'
+select ('00000000-0000-4000-8000-' || lpad(to_hex(n), 12, '0'))::uuid, '2011' || lpad(n::text, 8, '0'), 'authenticated', 'authenticated'
 from generate_series(1, 30000) n;
 
 insert into public.families (id, name, created_by, privacy_version)
@@ -29,7 +29,7 @@ from generate_series(20001, 30000) n;
 insert into public.children (family_id, first_name, birth_date, gender, nationality_group)
 select ('00000000-0000-4000-9000-' || lpad(to_hex(f), 12, '0'))::uuid, 'Child ' || f || '-' || k,
        current_date - (random() * 3600)::int, case when random() < 0.5 then 'girl' else 'boy' end,
-       (array['kuwaiti', 'gcc', 'other'])[1 + (random() * 2)::int]
+       (array['egyptian', 'arab', 'other'])[1 + (random() * 2)::int]
 from generate_series(1, 20000) f, generate_series(1, 2) k
 where k = 1 or f % 2 = 0;
 

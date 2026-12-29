@@ -4,7 +4,7 @@
 
 ## What your team can do now
 
-There is a website for the Yahal team (`apps/admin`). Staff sign in with their phone and an SMS code, the same way parents do. There are no passwords.
+There is a website for the Soghanan team (`apps/admin`). Staff sign in with their phone and an SMS code, the same way parents do. There are no passwords.
 
 | Page | What it's for |
 | --- | --- |
@@ -60,11 +60,11 @@ Hiding buttons on the website is only a convenience. The real rules are in the d
 
    ```sql
    insert into public.staff (user_id, role, display_name)
-   select id, 'super_admin', 'Ezzo' from auth.users where phone = '965XXXXXXXX';
+   select id, 'super_admin', 'Ezzo' from auth.users where phone = '201XXXXXXXXX';
    ```
 
    After that, add the team from the Staff page.
-2. **Host the panel** as a static site (the `out/` folder after `npm run build`), on an address such as `admin.yahal.app`. Allow only your team's network or a VPN if you can.
+2. **Host the panel** as a static site (the `out/` folder after `npm run build`), on an address such as `admin.[your domain]`. Allow only your team's network or a VPN if you can.
 3. **Choose a health reviewer:** a paediatrician who will approve health content and sign off the vaccination schedule.
 
 ## Known limits

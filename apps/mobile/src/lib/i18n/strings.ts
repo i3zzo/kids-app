@@ -155,7 +155,7 @@ const ar = {
   owner: 'اللي عمل العيلة',
   coParent: 'الطرف التاني',
   you: '(إنت)',
-  inviteCoParent: 'ادعي الأب أو الأم',
+  inviteCoParent: 'ابعت دعوة للأب أو الأم',
   inviteShareText: `انضم لعيلتنا على تطبيق ${APP_NAME.ar}. كود الدعوة:`,
   inviteValid: 'الكود شغال 7 أيام ولمرة واحدة بس',
   share: 'ابعت',

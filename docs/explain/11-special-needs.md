@@ -1,5 +1,7 @@
 # Special needs support
 
+> **Changed on 29 December 2026:** the app is now **Soghanan · صغنن**, for Greater Cairo. This page describes the step as it was first built, for Kuwait. What is different now is in [`12-cairo.md`](12-cairo.md).
+
 ## What you can do now
 
 - **Tell Yahal about your child's needs (optional).** The child form has a new "Special needs (optional)" part: when you add your first child, add another child, or edit a child. You pick any of 11 needs (autism, ADHD, speech and language, hearing, vision, physical or mobility, learning difficulties, Down syndrome, developmental delay, chronic condition, other). Then you can add a short note and say whether the child has a disability card from the Public Authority for Disabled Affairs (PADA). Pick nothing and nothing is saved.

@@ -114,7 +114,7 @@ export default function Calendar() {
                     style={[s.cell, isSel && s.cellSel, k === todayStr && !isSel && s.cellToday]}
                   >
                     <Text style={[s.dayNum, !inMonth && { color: '#B4BCC6' }, isSel && { color: colors.white }]}>
-                      {new Intl.NumberFormat(locale === 'ar' ? 'ar-KW' : 'en-GB').format(d.getDate())}
+                      {new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en-GB').format(d.getDate())}
                     </Text>
                     <View style={s.dots}>
                       {dots.map((c) => (

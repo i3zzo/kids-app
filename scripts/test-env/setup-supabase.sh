@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts the whole Yahal database (tables, security rules, vaccine schedule, tips,
+# Puts the whole Soghanan database (tables, security rules, vaccine schedule, tips,
 # guides, 361 directory places, events) on a HOSTED Supabase test project, and
 # deploys the AI tips function. Run from the repo root on your own computer:
 #

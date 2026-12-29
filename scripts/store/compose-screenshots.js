@@ -7,12 +7,12 @@ const { chromium } = require('playwright');
 const fs=require('fs'), path=require('path');
 const [rawDir, outDir, fontDir] = process.argv.slice(2);
 const caps = {
-  home:     {ar:['يوم العائلة في شاشة واحدة','المواعيد والتطعيمات والنصائح لكل طفل'], en:["Your family's day at a glance",'Events, vaccinations and tips for each child']},
-  calendar: {ar:['تقويم واحد لك ولشريكك','تمارين ودروس ومواعيد مع تذكير قبلها'], en:['One calendar for both parents','Training, classes and appointments, with reminders']},
-  vaccines: {ar:['التطعيمات في وقتها','حسب جدول وزارة الصحة، مع تذكير قبل كل جرعة'], en:['Every vaccination, on time','Kuwait MOH schedule, with a reminder before each dose']},
-  supplies: {ar:['لا تتفاجأ بنفاد الحفاضات','تابع المستلزمات وتنبيه عندما تقارب على النفاد'], en:['Never run out of diapers','Track supplies and get an alert when they run low']},
-  explore:  {ar:['المعاملات الحكومية خطوة بخطوة','شهادة الميلاد والبطاقة المدنية والجواز، ودليل الأماكن'], en:['Paperwork, step by step','Birth certificate, civil ID, passport, and a directory of places']},
-  tips:     {ar:['نصائح تناسب عمر طفلك','النوم والتغذية والأنشطة والتعلّم'], en:["Tips for your child's age",'Sleep, feeding, activities and learning']},
+  home:     {ar:['يوم العيلة في شاشة واحدة','مواعيد وتطعيمات ونصايح لكل طفل'], en:["Your family's day at a glance",'Events, vaccinations and tips for each child']},
+  calendar: {ar:['نتيجة واحدة ليكم إنتو الاتنين','تمارين ودروس ومواعيد، وبنفكّرك قبلها'], en:['One calendar for both parents','Training, classes and appointments, with reminders']},
+  vaccines: {ar:['التطعيمات في ميعادها','حسب جدول وزارة الصحة المصرية، وبنفكّرك قبل كل جرعة'], en:['Every vaccination, on time','Egyptian MOHP schedule, with a reminder before each dose']},
+  supplies: {ar:['ما تتفاجئش إن الحفاضات خلصت','تابع الطلبات وهننبّهك قبل ما تخلص'], en:['Never run out of diapers','Track supplies and get an alert when they run low']},
+  explore:  {ar:['الورق الحكومي خطوة بخطوة','شهادة الميلاد والباسبور والمدرسة، ودليل الأماكن'], en:['Paperwork, step by step','Birth certificate, passport, school, and a directory of places']},
+  tips:     {ar:['نصايح تناسب سن طفلك','النوم والأكل والأنشطة والتعلّم'], en:["Tips for your child's age",'Sleep, feeding, activities and learning']},
 };
 const order=['home','calendar','vaccines','supplies','explore','tips'];
 const sizes = { 'ios-6.9': [1320,2868], 'android-phone': [1080,1920] };
@@ -53,7 +53,7 @@ p{font-weight:400;opacity:.9;line-height:1.35}
   const icon='data:image/png;base64,'+fs.readFileSync(process.argv[5]).toString('base64');
   for (const lang of ['ar','en']) {
     const p=await b.newPage({viewport:{width:1024,height:500}});
-    const [t,s]= lang==='ar'?['ياهل','كل ما يخص أطفالك في مكان واحد']:['Yahal','Your children, all in one place'];
+    const [t,s]= lang==='ar'?['صغنن','كل حاجة تخص صغننك في مكان واحد']:['Soghanan','Your children, all in one place'];
     await p.setContent(`<html dir="${lang==='ar'?'rtl':'ltr'}"><style>${css} .row{display:flex;align-items:center;gap:56px;height:500px;padding:0 90px} .row img{width:260px;border-radius:58px;box-shadow:0 20px 50px rgba(0,0,0,.3)} .row div{text-align:start}</style><body style="width:1024px;height:500px"><div class="row"><img src="${icon}"><div><h1 style="font-size:96px">${t}</h1><p style="font-size:40px;margin-top:14px">${s}</p></div></div></body></html>`);
     await p.evaluate(()=>document.fonts.ready);
     fs.mkdirSync(path.join(outDir,'android-feature-graphic'),{recursive:true});

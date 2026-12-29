@@ -1,4 +1,4 @@
-# Test version: let other people try Yahal from anywhere
+# Test version: let other people try Soghanan from anywhere
 
 *For Ezzo. Written 22 November 2026, checked against the current Supabase docs (testing auth flows, regions) and the Expo EAS steps in `build-and-submit.md`.*
 
@@ -6,11 +6,11 @@ Today the app runs only from your Mac (Expo Go on your Wi-Fi, with a local datab
 
 | Part | What testers get | Where it runs | Cost |
 | --- | --- | --- | --- |
-| **Test server** | One shared database with all content (vaccines, tips, guides, 361 places, events) | Supabase cloud, a separate "yahal-test" project | Free plan |
+| **Test server** | One shared database with all content (vaccines, tips, guides, Cairo places) | Supabase cloud, a separate "soghanan-test" project | Free plan |
 | **The app** | **Web link** (any phone or computer, today) · **Android APK** link · **iPhone** via TestFlight | Netlify or Cloudflare Pages · Expo EAS | Free (iPhone needs the Apple Developer account, 99 USD a year) |
 | **Admin panel** | A web link for you and any staff | Same static host as the web app | Free |
 
-Testers sign in with **test numbers**: each tester gets a Kuwaiti-format number and a 6-digit code. No SMS is sent, so you don't need an SMS provider yet, and testers outside Kuwait can sign in too.
+Testers sign in with **test numbers**: each tester gets a Egyptian-format number and a 6-digit code. No SMS is sent, so you don't need an SMS provider yet, and testers outside Egypt can sign in too.
 
 Never use the test server's numbers, keys or data for the real launch. The real server comes later (`build-and-submit.md` step 0, item 6).
 
@@ -18,7 +18,7 @@ Never use the test server's numbers, keys or data for the real launch. The real 
 
 ## 1. Test server (Supabase), about 15 minutes
 
-1. Go to **supabase.com > New project**. Name `yahal-test`, choose a strong database password (keep it in your password manager), region **South Asia (Mumbai)**. Supabase has no Middle East region, and Mumbai is the closest to Kuwait.
+1. Go to **supabase.com > New project**. Name `soghanan-test`, choose a strong database password (keep it in your password manager), region **Central EU (Frankfurt)**. Supabase has no region in Egypt. Use test data only: storing real children's data outside Egypt needs a licence.
 2. On your Mac, from the repo folder:
 
    ```bash
@@ -32,7 +32,7 @@ Never use the test server's numbers, keys or data for the real launch. The real 
 
    **b. Test numbers.** On the same Phone page, in **Test Phone Numbers and OTPs**, paste the line I sent you (or make a new set with `node scripts/test-env/make-test-numbers.mjs 20`, which prints the line to paste and a list for testers). Set **Test OTPs Valid Until** to the end of the test period, e.g. 3 months from today. After that date the numbers stop working.
 
-   **c. Kuwaiti-numbers rule.** Authentication > **Hooks** > Add hook > **Before User Created** > type Postgres, schema `public`, function `hook_before_user_created`. This is the same rule as on your Mac: only Kuwaiti mobile numbers can create an account.
+   **c. Egyptian-numbers rule.** Authentication > **Hooks** > Add hook > **Before User Created** > type Postgres, schema `public`, function `hook_before_user_created`. This is the same rule as on your Mac: only Egyptian mobile numbers can create an account.
 4. Copy the two **public** values from Project Settings > API (or **Connect**): the Project URL and the **anon** (publishable) key. Never copy the `service_role` / secret key anywhere.
 
 ## 2. Web link (works on any phone, the fastest way to start), about 10 minutes
@@ -46,7 +46,7 @@ Never use the test server's numbers, keys or data for the real launch. The real 
 
 2. Build: `bash scripts/test-env/build-web.sh`. That makes the folder `apps/mobile/dist`. Your normal `apps/mobile/.env` for local work isn't touched.
 3. Put it online, either way:
-   - **Netlify** (simplest): log in at app.netlify.com, open **Sites > Add new site > Deploy manually**, and drag the `dist` folder in. You get a link like `https://yahal-test.netlify.app`. Rename it under Site configuration.
+   - **Netlify** (simplest): log in at app.netlify.com, open **Sites > Add new site > Deploy manually**, and drag the `dist` folder in. You get a link like `https://soghanan-test.netlify.app`. Rename it under Site configuration.
    - **Cloudflare Pages** (you'll use Cloudflare for Turnstile anyway): Workers & Pages > Create > Pages > **Upload assets**, upload `dist`.
 
    Both read the `_redirects` and `_headers` files that are already in the build. Links like `/child/…` work after a refresh. The app's code and images are cached for a year (their names change with every build), and the page itself is always re-checked, so testers get each new build as soon as you upload it.
@@ -104,12 +104,12 @@ To give yourself access: sign in once in the test app with your test number, the
 
 ## 6. What to send testers
 
-> Hi! Please help test **Yahal**, a family organiser app for Kuwait.
+> Hi! Please help test **Soghanan**, a family organiser app for Cairo.
 > - Android: [APK link] (allow "install unknown apps" if asked)
 > - iPhone: [TestFlight invite], or use the web version
 > - Any phone or computer: [web link]
 >
-> Sign in with your own test number: **[5000 01NN]**, code **[NNNNNN]**. No SMS is sent; just type the code.
+> Sign in with your own test number: **[010 0000 01NN]**, code **[NNNNNN]**. No SMS is sent; just type the code.
 > This is test data only, so please don't enter real health details. Send feedback to [you].
 
 Give **each tester a different number**. Everyone who uses the same number shares one account and one family.
@@ -120,4 +120,4 @@ Give **each tester a different number**. Everyone who uses the same number share
 - **Bot check (Turnstile):** left off in the test version, because test numbers never send an SMS. It must be on for the real server.
 - **Free plan pauses:** Supabase pauses a free project after a week with no activity. Open the dashboard and press **Restore** if testers say nothing loads.
 - **Fixing bugs during the test:** web updates are instant (step 2 again). The Android and iPhone apps need a new build each time (steps 3 and 4). If testing goes on for weeks, adding Expo's over-the-air updates is a good next step so fixes reach phones without reinstalling.
-- **Delete testers' data:** each tester can use Settings > Privacy > Delete my account. When the test ends, delete the whole `yahal-test` project.
+- **Delete testers' data:** each tester can use Settings > Privacy > Delete my account. When the test ends, delete the whole `soghanan-test` project.

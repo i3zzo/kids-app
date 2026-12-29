@@ -29,7 +29,7 @@ export function DateField({ label, value, onChange, mode = 'date', minimumDate, 
         <DateTimePicker
           value={value}
           mode={mode}
-          locale={locale === 'ar' ? 'ar-KW' : 'en-GB'}
+          locale={locale === 'ar' ? 'ar-EG' : 'en-GB'}
           display={Platform.OS === 'ios' ? (mode === 'date' ? 'inline' : 'spinner') : 'default'}
           minimumDate={minimumDate}
           maximumDate={maximumDate}

@@ -14,12 +14,12 @@ You don't need a Mac, Xcode or Android Studio for this. **EAS** (Expo's build se
 
 | # | What | Cost | Notes |
 | --- | --- | --- | --- |
-| 1 | **Apple Developer Program** | 99 USD a year | Enrol as an **organisation** if Yahal is a company. That needs a D-U-N-S number, which is free but takes 1 to 2 weeks. |
+| 1 | **Apple Developer Program** | 99 USD a year | Enrol as an **organisation** if Soghanan is a company. That needs a D-U-N-S number, which is free but takes 1 to 2 weeks. |
 | 2 | **Google Play developer account** | 25 USD once | Also as an **organisation** if possible. A new **personal** account must run a closed test with at least 12 testers for 14 days before it can publish to everyone. Organisation accounts skip that. |
 | 3 | **Expo account** | Free plan is enough to start | expo.dev. The free plan has a monthly build limit and a queue. |
 | 4 | **Firebase project** | Free | Needed for Android reminders (FCM). See step 4. |
 | 5 | **Domain** | | For the privacy policy, support and account-deletion pages, e.g. `https://[your domain]/privacy` |
-| 6 | **Production Supabase in Kuwait**, SMS provider, Turnstile keys | | Already listed in `docs/explain/09-launch.md` items 5 to 11. The store build must point at the real server. |
+| 6 | **Production Supabase** (location to be decided), SMS provider, Turnstile keys | | Already listed in `docs/explain/09-launch.md` items 5 to 11. The store build must point at the real server. |
 
 Please don't send me any of these passwords or keys. The steps below have you type them yourself.
 
@@ -51,12 +51,12 @@ Do the same with `--environment preview` for test builds (use a staging server i
 
 Check them with `npx eas-cli@latest env:list --environment production`.
 
-`EXPO_PUBLIC_TURNSTILE_BASE_URL` must be a domain you added to the Turnstile site in Cloudflare. If you don't set it, the code uses `https://yahal.app`.
+`EXPO_PUBLIC_TURNSTILE_BASE_URL` must be a domain you added to the Turnstile site in Cloudflare. If you don't set it, the code uses `https://yahal.app`, which is a leftover from the old name. Always set it.
 
 ## 3. Before the first store build
 
 1. **iPhone only.** `app.json` has `"supportsTablet": false` for version 1, so no iPad screenshots are needed (see `store-listing.md` section 6).
-2. **Make sure the app record names are free.** In App Store Connect create the app (**Apps > + > New App**: platform iOS, name, primary language Arabic, bundle ID `kw.yahal.app`, SKU e.g. `yahal-ios`). In Play Console create the app (**Create app**: name, default language Arabic, App, Free).
+2. **Make sure the app record names are free.** In App Store Connect create the app (**Apps > + > New App**: platform iOS, name, primary language Arabic, bundle ID `com.soghanan.app`, SKU e.g. `soghanan-ios`). In Play Console create the app (**Create app**: name, default language Arabic, App, Free).
 3. **Fill in the privacy policy brackets** and publish `store/privacy/index.html` at `https://[your domain]/privacy` (any static host works: GitHub Pages, Netlify, Cloudflare Pages).
 
 ## 4. Push notifications (reminders)
@@ -65,7 +65,7 @@ Check them with `npx eas-cli@latest env:list --environment production`.
 
 **Android** (needed, otherwise Android phones get no reminders):
 
-1. In the Firebase console, create a project, then add an Android app with package `kw.yahal.app`.
+1. In the Firebase console, create a project, then add an Android app with package `com.soghanan.app`.
 2. Download `google-services.json`. Put it in `apps/mobile/` and add `"googleServicesFile": "./google-services.json"` under `expo.android` in `app.json`. This file is not secret, but if you'd rather keep it out of git, upload it as an EAS file variable named `GOOGLE_SERVICES_JSON` on expo.dev and reference that instead.
 3. In Firebase: **Project settings > Service accounts > Generate new private key**. This downloads a JSON key. It **is** secret.
 4. Upload it to Expo: `npx eas-cli@latest credentials` → Android → production → Google Service Account → **Manage your Google Service Account Key for Push Notifications (FCM V1)** → **Set up** → **Upload a new service account key**. (Or on expo.dev: Credentials > Android > FCM V1 service account key.)
@@ -153,6 +153,6 @@ After it uploads, the build appears in App Store Connect under TestFlight in 10 
 - **Same steps on your own machine:** `npx eas-cli@latest build --platform android --local` (Linux or macOS, needs the Android SDK and NDK) or `--platform ios --local` (macOS, needs Xcode, fastlane and CocoaPods). It still uses the keys stored on Expo, one platform at a time.
 - **Fully by hand:** `npx expo prebuild` creates the `ios/` and `android/` folders. Then:
   - **iPhone:** open `ios/*.xcworkspace` in Xcode, choose your team under Signing & Capabilities, **Product > Archive**, then **Distribute App > App Store Connect**.
-  - **Android:** create your own upload key with `keytool -genkeypair -v -storetype PKCS12 -keystore yahal-upload.keystore -alias yahal -keyalg RSA -keysize 2048 -validity 10000`, set it up in `android/gradle.properties` as the React Native docs describe, then `cd android && ./gradlew bundleRelease`. The signed bundle is `android/app/build/outputs/bundle/release/app-release.aab`.
+  - **Android:** create your own upload key with `keytool -genkeypair -v -storetype PKCS12 -keystore soghanan-upload.keystore -alias soghanan -keyalg RSA -keysize 2048 -validity 10000`, set it up in `android/gradle.properties` as the React Native docs describe, then `cd android && ./gradlew bundleRelease`. The signed bundle is `android/app/build/outputs/bundle/release/app-release.aab`.
 
   The repository doesn't keep `ios/` and `android/` (they're generated), so don't commit them. EAS is the simpler path.

@@ -1,7 +1,7 @@
-# Yahal · ياهل
+# Soghanan · صغنن
 
-A family organiser for parents in Kuwait: each child's profile, a shared
-calendar, and the Ministry of Health vaccination schedule, in Arabic and
+A family organiser for parents in Greater Cairo: each child's profile, a shared
+calendar, and the Egyptian vaccination schedule, in Egyptian Arabic and
 English. See [`docs/PRD.md`](docs/PRD.md) and [`docs/BUILD-PLAN.md`](docs/BUILD-PLAN.md).
 
 ![Home, calendar, vaccinations and family screens](docs/screenshots/overview.webp)
@@ -50,7 +50,7 @@ kids-app/
   "anon" key, from environment variables. The service key, database password
   and SMS provider token stay on the server.
 - **Children's data is basic only:** first name, birth date, gender, optional
-  nationality group and a calendar colour. No civil ID or passport numbers.
+  nationality group and a calendar colour. No national ID or passport numbers.
 
 ## Run it on your computer
 

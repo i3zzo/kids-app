@@ -20,8 +20,8 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سياسة الخصوصية · Privacy policy · Yahal ياهل</title>
-<meta name="description" content="Yahal privacy policy, in Arabic and English.">
+<title>سياسة الخصوصية · Privacy policy · Soghanan صغنن</title>
+<meta name="description" content="Soghanan privacy policy, in Arabic and English.">
 <style>
   :root { --teal:#0E7C86; --ink:#1F2A37; --paper:#FBF5EC; --line:#E8DCCB; }
   * { box-sizing:border-box; }
@@ -46,7 +46,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>ياهل · Yahal</h1>
+  <h1>صغنن · Soghanan</h1>
   <p>سياسة الخصوصية · Privacy policy</p>
   <p>آخر تحديث · Last updated: ${updated}</p>
   <nav><a href="#ar">العربية</a><a href="#en" lang="en">English</a><a href="#delete-ar">حذف الحساب</a><a href="#delete" lang="en">Delete your account</a></nav>

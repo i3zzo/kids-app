@@ -7,11 +7,11 @@ begin;
 set local client_min_messages = warning;
 
 insert into auth.users (id, phone, aud, role)
-select gen_random_uuid(), '9659' || lpad(g::text, 7, '0'), 'authenticated', 'authenticated'
+select gen_random_uuid(), '2015' || lpad(g::text, 8, '0'), 'authenticated', 'authenticated'
 from generate_series(1, 5000) g;
 
 insert into public.families (id, name, created_by, privacy_version)
-select gen_random_uuid(), 'F' || row_number() over (), id, 'perf' from auth.users where phone like '9659%';
+select gen_random_uuid(), 'F' || row_number() over (), id, 'perf' from auth.users where phone like '2015%';
 insert into public.family_members (family_id, user_id, role)
 select id, created_by, 'owner' from public.families where privacy_version = 'perf';
 

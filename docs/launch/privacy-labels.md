@@ -10,7 +10,7 @@ The rule I followed: when unsure, declare it. Declaring something you don't coll
 | --- | --- | --- | --- |
 | Parent's phone number | Supabase Auth (sign-in) | That parent. The other parent sees only their role. | Until the account is deleted |
 | Family name, who is owner or co-parent, invite codes | `families`, `family_members`, `family_invites` | The family's two parents | Until deletion |
-| Each child's first name, birth date, gender, calendar colour, optional nationality group (Kuwaiti / GCC / other) | `children` | The family's two parents | Until deletion |
+| Each child's first name, birth date, gender, calendar colour, optional nationality group (Egyptian / other Arab / other) | `children` | The family's two parents | Until deletion |
 | Vaccination records: status, date given, clinic name | `child_vaccinations` | The family's two parents | Until deletion |
 | **Special needs (optional, sensitive):** list of needs, a note of up to 300 characters, "has a disability card" yes/no | `child_support` | **Only** the family's two parents (database rule). Never sent to the AI. | Until the parent clears it or deletes the account |
 | Calendar events: title, time, place, notes, repeat, reminder | `events` | The family's two parents | Until deletion |
@@ -22,7 +22,7 @@ The rule I followed: when unsure, declare it. Declaring something you don't coll
 | Times of AI requests | `ai_usage` (20 a day limit) | Server only | 2 days |
 | Which privacy notice version the parent agreed to, and when | `families.privacy_version`, `privacy_accepted_at` | Server only | Until deletion |
 
-**What the app does not collect:** location, contacts, photos or files, civil ID or passport numbers, advertising ID, browsing history, purchases, payment details, or crash and analytics data. There is no analytics, ads or crash-reporting SDK in `apps/mobile/package.json`. (If Sentry is added later, add "Crash data" and "Diagnostics" to both forms.)
+**What the app does not collect:** location, contacts, photos or files, national ID or passport numbers, advertising ID, browsing history, purchases, payment details, or crash and analytics data. There is no analytics, ads or crash-reporting SDK in `apps/mobile/package.json`. (If Sentry is added later, add "Crash data" and "Diagnostics" to both forms.)
 
 **Where data goes outside our own server** (these are service providers working for us, not "sharing" in either store's definition):
 
@@ -115,8 +115,8 @@ Tick these. For each one Google asks four questions; the answers are in the colu
 Notes on the choices:
 
 - **"Shared" is No everywhere.** Google doesn't count sending data to a service provider that processes it for you (SMS, push, AI, bot check) as sharing.
-- **"Calendar" is No.** Google's "Calendar events" type means reading the phone's own calendar. Yahal has its own calendar and never touches the phone's. Our events are "Other user-generated content".
-- **"Race and ethnicity" is No.** The nationality group (Kuwaiti / GCC / other) is only used to show the right government guides. It's declared under "Other info". If the lawyer prefers, ticking "Race and ethnicity" as optional is the cautious choice.
+- **"Calendar" is No.** Google's "Calendar events" type means reading the phone's own calendar. Soghanan has its own calendar and never touches the phone's. Our events are "Other user-generated content".
+- **"Race and ethnicity" is No.** The nationality group (Egyptian / other Arab / other) is only used to show the right government guides. It's declared under "Other info". If the lawyer prefers, ticking "Race and ethnicity" as optional is the cautious choice.
 - **Cloudflare Turnstile** uses the IP address and browser information during the sign-in bot check. Google doesn't list "IP address" as a type on its own. It's covered by "Fraud prevention" on Phone number. The privacy policy names Turnstile.
 
 ### Other Play Console forms you'll meet
@@ -132,6 +132,6 @@ Notes on the choices:
 
 ## What to recheck before submitting
 
-1. Fill in every [bracket] in the privacy policy, and make the hosting really in Kuwait before the store text says so.
+1. Fill in every [bracket] in the privacy policy, and name the country where the servers really are.
 2. If you add crash reporting (Sentry), analytics, ads, payments, photos or location, update both forms and the policy first.
 3. Have the lawyer read this file together with the privacy policy.

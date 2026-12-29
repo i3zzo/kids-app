@@ -1,6 +1,8 @@
 # Store submission package
 
-Everything the App Store and Google Play ask for, ready to upload. Made on 22 November 2026.
+Everything the App Store and Google Play ask for. Made on 22 November 2026.
+
+> **29 December 2026:** names, texts, icons and the privacy page are updated for Soghanan and Cairo. The files in `screenshots/` still show the old name and Kuwait content. Make them again (steps below) once the Cairo directory is in and the vaccination schedule is reviewed. Do not upload the old ones.
 
 | Need | Where |
 | --- | --- |
@@ -47,7 +49,7 @@ npx -y -p marked@18 node scripts/store/build-privacy-page.mjs
 Screenshots are real screens of the app's web build at iPhone size, with a made-up family (Sara, 6 months, and Yousef, 4 years). To make them again:
 
 1. `npx supabase start` (repo root), then in `apps/mobile`: put the local URL and anon key in `.env`, `npx expo export -p web`, and serve `dist/` as a single-page app on port 8081.
-2. Sign in on the web build with test number 5000 0001 and code 123456, create a family, and save the browser's signed-in state with Playwright (`context.storageState`).
+2. Sign in on the web build with test number 010 0000 0001 and code 123456, create a family, and save the browser's signed-in state with Playwright (`context.storageState`).
 3. Load the demo family: `psql "$DB_URL" -f scripts/store/demo-family.sql`.
 4. `node scripts/store/capture-screens.js ar yahal.locale` with the environment variables listed at the top of that file. For English, rename the family, children, events and supplies to English (as in the English screenshots) and run it again with `en`.
 5. `node scripts/store/compose-screenshots.js <captures> store/screenshots <font folder> apps/mobile/assets/icon.png`. The captions are in that script and must match `store-listing.md`.

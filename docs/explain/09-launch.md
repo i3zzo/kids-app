@@ -64,16 +64,16 @@ I tested the web preview with Chrome's **Slow 4G** setting (1.6 Mbit/s, 0.56 s p
 Grouped by who does it. The code is ready for each of these, and each doc listed explains how.
 
 **Accounts and money**
-1. Apple Developer account (99 USD a year) and Google Play developer account (25 USD once). Use a company account if Yahal will be a company.
+1. Apple Developer account (99 USD a year) and Google Play developer account (25 USD once). Use a company account if Soghanan will be a company.
 2. Expo account. Then run `npx eas init` in `apps/mobile` (this adds the project ID) and set the EAS environment variables `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` and `EXPO_PUBLIC_TURNSTILE_SITE_KEY`.
-3. A domain (for example `yahal.kw`), plus a support email and a privacy email.
-4. Check whether "Yahal / ياهل" is free to use as a trademark in Kuwait, and register it.
+3. A domain (for example `soghanan.app`, not checked), plus a support email and a privacy email.
+4. Check whether "Soghanan / صغنن" is free as a trademark in Egypt and as a name in both stores, and register it.
 
-**Server in Kuwait** (`docs/BUILD-PLAN.md` section 5)
-5. Choose the hosting (the Google Cloud or Azure Kuwait region, or a local data centre), and confirm it's live.
+**Server** (proposed in Egypt) (`docs/BUILD-PLAN.md` section 5)
+5. Choose the hosting. Keeping it in Egypt avoids the licence for storing data abroad; the lawyer should confirm (item 15).
 6. Install self-hosted Supabase:
    - HTTPS only, with only port 443 open;
-   - daily backups kept in Kuwait;
+   - daily backups kept in the same country;
    - a monthly test that a backup can be restored.
 
    Tell me how many days backups are kept: the privacy notice needs that number.
@@ -82,7 +82,7 @@ Grouped by who does it. The code is ready for each of these, and each doc listed
 9. Error monitoring, for example Sentry's free tier. Send me the DSN and I'll connect it.
 
 **Sign-in, reminders, AI**
-10. SMS provider for Kuwait (Twilio or a local one): Kuwait-only sending and a monthly spending cap (`02-security-hardening.md`).
+10. SMS provider for Egypt (Twilio or a local one): Egypt-only sending and a monthly spending cap (`02-security-hardening.md`).
 11. Cloudflare Turnstile keys, for the bot check at sign-in (`02-security-hardening.md`).
 12. Push notifications:
     - the Apple push key, created by EAS on your first iOS build;
@@ -94,24 +94,24 @@ Grouped by who does it. The code is ready for each of these, and each doc listed
 14. **A paediatrician** with the "health reviewer" role in the admin panel, to read:
     - the 40 tips;
     - the supply hints (fever medicine, toothpaste, formula);
-    - the vaccination schedule against the current MOH schedule.
+    - the vaccination schedule against the current Egyptian schedule (reports differ on the 18-month booster, see `12-cairo.md`).
 
     They sign it off in the admin panel (`04`, `06`, `07`).
-15. **A lawyer**, to review the privacy notice against CITRA's Data Privacy Protection Regulation and fill in the [brackets] (`08-privacy.md`). Then publish it on your website too, because the stores need a privacy URL.
+15. **A lawyer**, to review the privacy notice against Egypt's Personal Data Protection Law (Law 151 of 2020; fully in force since 1 November 2026) and fill in the [brackets] (`08-privacy.md`). Also ask which licences are needed for children's and health data, whether you need a data protection officer, and about storing data outside Egypt. Then publish it on your website too, because the stores need a privacy URL.
 16. **Your team:**
-    - check the 17 brands on the shelf at The Sultan Center, LuLu, Carrefour and a co-op (`04`);
-    - check the 7 government guides against PACI, MOH, MOI and MOE (`05`);
+    - check brands on the shelf at Carrefour, Spinneys, Seoudi and a pharmacy, then publish them (only 6 are shown now) (`04`);
+    - check the 10 government guides against the Ministry of Health, Ministry of Interior, Ministry of Education and Ministry of Social Solidarity (`05`);
     - phone or visit each directory place (`05`);
     - add real offers (`05`);
-    - check Kuwait's rules on marketing formula before any offer goes near formula (`04`).
+    - check Egypt's rules on marketing formula before any offer goes near formula (`04`).
 17. Make yourself the first super admin with the one SQL line in `06-admin.md`, then add the team from the Staff page.
 
 **Store submission**
-18. Store screenshots: done, with a made-up demo family (`store/screenshots/`, sizes and captions in `docs/launch/store-listing.md`).
+18. Store screenshots with a made-up demo family (`store/screenshots/`, sizes and captions in `docs/launch/store-listing.md`).
 19. Fill in Apple's "App Privacy" and Google's "Data safety" forms with the answers in `docs/launch/privacy-labels.md`. Build and submit with `docs/launch/build-and-submit.md`.
 20. Run the phone test checklist on a real iPhone and Android phone with a preview build, and send me anything that's wrong.
 
 **Special needs (`11-special-needs.md`)**
 21. A paediatrician or specialist reads the 13 special needs tips and 11 supply suggestions, then publishes any changes from the admin panel.
-22. Your team checks the 3 disability guides with PADA (offices, documents, who qualifies) and sets "Last verified".
+22. Your team checks the 3 disability guides with the Ministry of Social Solidarity (offices, documents, who qualifies) and sets "Last verified".
 23. The lawyer adds the special needs profile to the privacy notice as sensitive health data.
