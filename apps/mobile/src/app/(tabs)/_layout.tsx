@@ -31,6 +31,10 @@ export default function TabsLayout() {
         headerStyle: { backgroundColor: colors.sandLight },
         headerShadowVisible: false,
         headerTitleStyle: { color: colors.ink, fontWeight: '700' },
+        // Web only: in Arabic, push the screen title to the right like the rest of the page.
+        ...(Platform.OS === 'web' && isRTL
+          ? { headerTitleContainerStyle: { marginLeft: 'auto' as const }, headerRightContainerStyle: { flexGrow: 0 } }
+          : null),
         sceneStyle: { backgroundColor: colors.sandLight },
       }}
     >
