@@ -61,9 +61,9 @@ export function useI18n(): I18n {
 /** Arabic month names / numbers via the built-in Intl API. */
 export function formatDay(day: string | Date, locale: Locale, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) {
   const d = typeof day === 'string' ? new Date(`${day}T00:00:00`) : day;
-  return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-KW' : 'en-GB', opts).format(d);
+  return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', opts).format(d);
 }
 
 export function formatTime(d: Date, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-KW' : 'en-GB', { hour: 'numeric', minute: '2-digit' }).format(d);
+  return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', { hour: 'numeric', minute: '2-digit' }).format(d);
 }

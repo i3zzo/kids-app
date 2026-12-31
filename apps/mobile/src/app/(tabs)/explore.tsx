@@ -5,9 +5,10 @@ import { useEffect, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { Button, Card, Choice, ErrorText, Field, Muted, Row, Screen, Skeleton, Txt } from '@/components/ui';
 import {
-  GOVERNORATES,
+  ZONES,
   listChildren,
   listKidsEvents,
+  listChildSupport,
   listGuides,
   listTrendingPlaces,
   listOffers,
@@ -17,7 +18,7 @@ import {
   EVENTS_PAGE,
   type Child,
   type KidsEvent,
-  type Governorate,
+  type Zone,
   type Place,
   type PlaceCategory,
 } from '@/lib/api';
@@ -64,7 +65,7 @@ function ChildPicker({ children, value, onChange, allowAll }: { children: Child[
 
 function Guides({ children }: { children?: Child[] }) {
   const { t, locale } = useI18n();
-  const { data, error, reload } = useLoad(listGuides, []);
+  const { data, error, reload } = useLoad(() => Promise.all([listGuides(), listChildSupport()]), []);
   const [childId, setChildId] = useState('');
   useEffect(() => {
     if (children?.length && !children.some((c) => c.id === childId)) setChildId(children[0].id);
@@ -72,11 +73,15 @@ function Guides({ children }: { children?: Child[] }) {
   if (error) return <><ErrorText>{t.somethingWrong}</ErrorText><Button title={t.retry} variant="secondary" onPress={reload} /></>;
   if (!data || !children) return <Skeleton lines={4} />;
   const child = children.find((c) => c.id === childId);
-  const audienceLabel = { kuwaiti: t.forKuwaiti, resident: t.forResident, all: t.forAll };
+  const audienceLabel = { egyptian: t.forEgyptian, resident: t.forResident, all: t.forAll };
+  const [guides, support] = data;
+  // For a child with special needs, the disability services guides come first.
+  const hasNeeds = support.some((s) => s.child_id === childId && s.needs.length > 0);
+  const ordered = hasNeeds ? [...guides].sort((a, b) => Number(b.topic === 'disability') - Number(a.topic === 'disability')) : guides;
   return (
     <>
       <ChildPicker children={children} value={childId} onChange={setChildId} />
-      {data
+      {ordered
         .filter((g) => guideFits(g.audience, child?.nationality_group))
         .map((g) => (
           <Card key={g.id} onPress={() => router.push({ pathname: '/guide/[id]', params: { id: g.id, child: childId } })} testID={`guide-${g.topic}`}>
@@ -92,9 +97,22 @@ function Guides({ children }: { children?: Child[] }) {
 function Directory() {
   const { t, locale } = useI18n();
   const [category, setCategory] = useState<PlaceCategory>('hospital');
-  const [gov, setGov] = useState<Governorate | 'all'>('all');
+  const [gov, setGov] = useState<Zone | 'all'>('all');
   // Special needs: off, any tag, or one need.
   const [need, setNeed] = useState<SpecialNeed | 'any' | null>(null);
+  // If a child in the family has special needs, start with the special needs
+  // filter on (any need). Only once, so the parent can switch it off.
+  useEffect(() => {
+    let live = true;
+    listChildSupport()
+      .then((rows) => {
+        if (live && rows.some((r) => r.needs.length > 0)) setNeed((n) => n ?? 'any');
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [pages, setPages] = useState<Place[][]>([]);
@@ -134,7 +152,7 @@ function Directory() {
       <Choice
         value={gov}
         onChange={setGov}
-        options={[{ value: 'all' as const, label: t.allGovernorates }, ...GOVERNORATES.map((g) => ({ value: g, label: t[`gov_${g}`] }))]}
+        options={[{ value: 'all' as const, label: t.allZones }, ...ZONES.map((g) => ({ value: g, label: t[`zone_${g}`] }))]}
       />
       <Choice
         value={need ? 'on' : 'off'}
@@ -175,7 +193,7 @@ function Directory() {
     return (
       <Card testID={`place-${p.name_en}`}>
         <Txt style={{ fontWeight: '700' }}>{locale === 'ar' ? p.name_ar : p.name_en}</Txt>
-        <Muted>{[t[`gov_${p.governorate}`], area].filter(Boolean).join(' · ')}</Muted>
+        <Muted>{[t[`zone_${p.governorate}`], area].filter(Boolean).join(' · ')}</Muted>
         {desc ? <Txt>{desc}</Txt> : null}
         {p.special_needs_services?.length ? (
           <View testID={`sn-${p.name_en}`} style={{ gap: 2 }}>
@@ -239,7 +257,7 @@ function Events() {
           {trending.map((p) => (
             <Card key={p.id} testID={`trending-${p.name_en}`}>
               <Txt style={{ fontWeight: '700' }}>{locale === 'ar' ? p.name_ar : p.name_en}</Txt>
-              <Muted>{[t[`place_${p.category}`], t[`gov_${p.governorate}`], locale === 'ar' ? p.area_ar : p.area_en].filter(Boolean).join(' · ')}</Muted>
+              <Muted>{[t[`place_${p.category}`], t[`zone_${p.governorate}`], locale === 'ar' ? p.area_ar : p.area_en].filter(Boolean).join(' · ')}</Muted>
               {(locale === 'ar' ? p.trending_note_ar : p.trending_note_en) ? <Txt>{locale === 'ar' ? p.trending_note_ar : p.trending_note_en}</Txt> : null}
             </Card>
           ))}
@@ -250,9 +268,9 @@ function Events() {
       {events.length === 0 && loading ? <Skeleton lines={3} /> : null}
       {events.length === 0 && !loading && !error ? <Muted>{t.noEvents}</Muted> : null}
       {events.map((e) => {
-        const price = formatPrice({ price_min_kwd: e.price_min_kwd, price_max_kwd: e.price_max_kwd, price_unit: null }, locale);
+        const price = formatPrice({ price_min_egp: e.price_min_egp, price_max_egp: e.price_max_egp, price_unit: null }, locale);
         const note = locale === 'ar' ? e.price_note_ar : e.price_note_en;
-        const where = [locale === 'ar' ? e.venue_ar : e.venue_en, e.governorate ? t[`gov_${e.governorate}`] : null].filter(Boolean).join(' · ');
+        const where = [locale === 'ar' ? e.venue_ar : e.venue_en, e.governorate ? t[`zone_${e.governorate}`] : null].filter(Boolean).join(' · ');
         return (
           <Card key={e.id} testID={`event-${e.title_en}`} onPress={e.url ? () => Linking.openURL(e.url!) : undefined}>
             <Txt style={{ fontWeight: '700' }}>{locale === 'ar' ? e.title_ar : e.title_en}</Txt>

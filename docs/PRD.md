@@ -1,21 +1,21 @@
-# Kids App for Kuwait — Product Requirements Document (PRD)
+# Kids App for Greater Cairo — Product Requirements Document (PRD)
 
 | | |
 | --- | --- |
-| **App name** | **Yahal · ياهل** (chosen by Ezzo, 21 Nov 2026 — see section 16) |
+| **App name** | **Soghanan · صغنن** (chosen by Ezzo, 29 Dec 2026, replacing Yahal · ياهل — see section 16) |
 | **Owner** | Ezzo |
-| **Status** | Draft v0.2 — updated with Ezzo's decisions (section 15) |
-| **Date** | 20 November 2026 (v0.1), 21 November 2026 (v0.2) |
+| **Status** | Draft v0.3 — moved from Kuwait to Greater Cairo (section 15.0) |
+| **Date** | 20 November 2026 (v0.1), 21 November 2026 (v0.2), 29 December 2026 (v0.3) |
 | **Platforms** | iOS and Android (mobile first), web for partners and admin |
-| **Languages** | Arabic (default, right-to-left) and English |
+| **Languages** | Egyptian Arabic (default, right-to-left) and English |
 
 ---
 
 ## 1. The idea in one paragraph
 
-A single app for parents in Kuwait that organises everything about raising a child from birth to age 10. Each child has their own profile. Around that profile the app keeps a calendar (vaccinations, training, and any activity the parents add), tracks the child's supplies and reminds parents what is missing or about to run out, gives step-by-step guides for government paperwork, and connects parents to Kuwait's activities, nurseries, schools, hospitals and paediatricians so they can book directly. Throughout the app, AI gives personalised suggestions for each child separately — the best activities, learning, health, sleep and feeding for that child's age and gender. The app also shows where to find toy stores and the latest kids' clothing offers. Revenue comes from partners: parents get exclusive discounts for booking through the app, and the app earns a commission on every booking or subscription.
+A single app for parents in Greater Cairo that organises everything about raising a child from birth to age 10. Each child has their own profile. Around that profile the app keeps a calendar (vaccinations, training, and any activity the parents add), tracks the child's supplies and reminds parents what is missing or about to run out, gives step-by-step guides for government paperwork, and connects parents to Cairo's activities, nurseries, schools, hospitals and paediatricians so they can book directly. Throughout the app, AI gives personalised suggestions for each child separately — the best activities, learning, health, sleep and feeding for that child's age and gender. The app also shows where to find toy stores and the latest kids' clothing offers. Revenue comes from partners: parents get exclusive discounts for booking through the app, and the app earns a commission on every booking or subscription.
 
-### 1.1 Original idea (English translation)
+### 1.1 Original idea (English translation, written when the app was for Kuwait)
 
 > A kids' app made for the State of Kuwait. It has a calendar for vaccination appointments, training, and any activity the parents add. It tracks the child's things and reminds you what is missing and what is about to run out. It is connected to all of Kuwait's activities for kids, nurseries, schools, hospitals and paediatricians, and you can book through it. There is a profile for each child by gender and age, kept separate with all of its own activities, appointments and supplies — even the papers and government steps if you want to do any government procedure. It always gives you AI suggestions for each child individually in every section, whether activities, education or medical, and of course the best activities for every age, along with guidance on sleep and feeding for every age from birth up to 10 years. It even tells you where the toy stores are. I'm also thinking of talking to these providers so parents can book through me and get discounts, and I take a commission from them on every subscription, whether doctors, activities or education.
 >
@@ -27,20 +27,20 @@ A single app for parents in Kuwait that organises everything about raising a chi
 
 ## 2. Problem and opportunity
 
-**The problem.** Parents in Kuwait juggle information scattered across WhatsApp groups, Instagram accounts, clinic phone lines, government portals and paper vaccination cards. There is no single place that:
+**The problem.** Parents in Cairo juggle information scattered across WhatsApp groups, Instagram accounts, clinic phone lines, government portals and paper vaccination cards. There is no single place that:
 
 - remembers each child's vaccinations, appointments and activities;
 - knows which supplies are running low;
 - explains which government steps are needed (for example after a birth) and in what order;
 - lists trusted local providers with real availability and booking;
-- gives age-appropriate guidance that fits Kuwait's culture and health system.
+- gives age-appropriate guidance that fits Egypt's culture and health system.
 
-**The opportunity.** Kuwait has a high birth rate among GCC states, high smartphone use, and families that spend heavily on children's education, activities and healthcare. Providers (clinics, nurseries, academies, activity centres) mainly market through Instagram and want a direct booking channel. A trusted, Arabic-first app can become the default "family organiser" and a marketplace for these providers.
+**The opportunity.** Greater Cairo is one of the largest city regions in the Arab world, and many of its families pay for private education, activities and healthcare. (No market numbers were collected for Cairo yet.) Providers (clinics, nurseries, academies, activity centres) mainly market through Instagram and want a direct booking channel. A trusted, Arabic-first app can become the default "family organiser" and a marketplace for these providers.
 
 ## 3. Goals and non-goals
 
 ### Goals
-1. Become the one app a Kuwaiti parent opens to manage their children's schedule, health reminders and supplies.
+1. Become the one app a Cairo parent opens to manage their children's schedule, health reminders and supplies.
 2. Give genuinely useful, age-specific guidance for each child from birth to age 10.
 3. Build a two-sided marketplace where parents discover and book local providers, and providers pay for bookings.
 4. Earn parents' trust through strong privacy for children's data.
@@ -55,13 +55,13 @@ A single app for parents in Kuwait that organises everything about raising a chi
 
 | Persona | Description | Main needs |
 | --- | --- | --- |
-| **Noura, first-time mother (28)** | Kuwaiti, baby aged 3 months, works in the public sector. | Vaccination reminders, feeding and sleep guidance, what to buy, birth paperwork. |
+| **Noura, first-time mother (28)** | Egyptian, lives in Nasr City, baby aged 3 months. | Vaccination reminders, feeding and sleep guidance, what to buy, birth paperwork. |
 | **Ahmad, father of three (38)** | Children aged 2, 6 and 9. | One calendar for all children, booking activities and clinics, school applications. |
-| **Maria, expat mother (33)** | Non-Kuwaiti resident, child aged 4, English-speaking. | Finding nurseries and paediatricians, understanding residency and civil ID steps for her child. |
+| **Maria, expat mother (33)** | Foreign resident in Maadi, child aged 4, English-speaking. | Finding nurseries and paediatricians, understanding residency steps for her child. |
 | **Provider (clinic, nursery, academy)** | Business owner or receptionist. | Receiving bookings, showing availability, promoting offers, getting paid. |
 | **App admin (Ezzo's team)** | Operations staff. | Approving providers, curating content, managing offers and commissions. |
 
-Primary user (decided): **all** parents and guardians of children aged **0–10** living in Kuwait, whatever their nationality. One family account can have two parents (shared access) and several children.
+Primary user (decided): **all** parents and guardians of children aged **0–10** living in Greater Cairo (Cairo, Giza and Qalyubia), whatever their nationality. One family account can have two parents (shared access) and several children.
 
 ## 5. MVP vs. future features
 
@@ -71,9 +71,9 @@ Primary user (decided): **all** parents and guardians of children aged **0–10*
 | --- | --- | --- | --- |
 | Account and family | Parent sign-up, family with 2 parents, multiple child profiles | Grandparents / nanny with limited access | — |
 | Child profile | Name, birth date, gender, photo, blood type, allergies, notes | Growth tracking (weight, height, head size) with charts | Milestones and memories journal |
-| Calendar | Kuwait vaccination schedule auto-generated, custom events, reminders, per-child colour, shared with partner | Sync with phone calendar, recurring training/classes | Calendar events created automatically from bookings |
+| Calendar | Egyptian vaccination schedule auto-generated, custom events, reminders, per-child colour, shared with partner | Sync with phone calendar, recurring training/classes | Calendar events created automatically from bookings |
 | Supplies | Per-child checklist by age, quantities, "running low" reminders, suggested items (milk, diapers, thermometer, nasal aspirator, teethers, educational toys) | Usage-rate prediction ("diapers will run out in ~4 days") | Reorder links to partner stores |
-| Government guides | Step-by-step guides (birth registration, civil ID, passport, etc.) with document checklists | Progress tracking per child, reminders for renewals (civil ID / passport expiry) | Deep links to official e-services where allowed |
+| Government guides | Step-by-step guides (birth certificate, passport, residency, etc.) with document checklists | Progress tracking per child, reminders for renewals (passport / residency expiry) | Deep links to official e-services where allowed |
 | AI suggestions | Age-based tips per child: activities, learning, health reminders, sleep, feeding | Personalised weekly plan per child, chat with the AI assistant | Suggestions using booking history and nearby providers |
 | Directory | Read-only directory of activities, nurseries, schools, hospitals, paediatricians, toy stores, with map, filters, contact buttons | **Booking and payment** with partner providers, reviews and ratings | Provider subscriptions and packages |
 | Offers | Curated kids' clothing and toy offers (manually added) | Partner exclusive discounts and promo codes | Personalised offers by child age and size |
@@ -84,20 +84,20 @@ Primary user (decided): **all** parents and guardians of children aged **0–10*
 Priorities use **P0** (must have for launch), **P1** (should have), **P2** (nice to have).
 
 ### 6.1 Family account and onboarding (P0)
-- Sign up with mobile number (Kuwait +965 by default) and one-time code; optional Apple / Google sign-in.
+- Sign up with mobile number (Egypt +20) and one-time code; optional Apple / Google sign-in.
 - Choose language (Arabic or English) at first launch; can be changed any time.
 - Create a family and invite the second parent by phone number or link. Both parents see and edit the same children.
 - Onboarding asks only what is needed: child's name, birth date (or due date for expected babies — P1), gender. Everything else is optional.
 
 ### 6.2 Child profile (P0)
-- **Basic data only (decided):** first name, birth date (age is calculated), gender, and optional basics: photo, nationality group (Kuwaiti / GCC / other, used only to pick the right government guides), blood type, allergies, chronic conditions, paediatrician, nursery or school, clothing and shoe size (P1).
-- **No ID numbers.** The app does not ask for or store civil ID, passport or nationality file numbers. Government guides tell parents which documents to bring; they don't collect them.
+- **Basic data only (decided):** first name, birth date (age is calculated), gender, and optional basics: photo, nationality group (Egyptian / other Arab / other, used only to pick the right government guides), blood type, allergies, chronic conditions, paediatrician, nursery or school, clothing and shoe size (P1).
+- **No ID numbers.** The app does not ask for or store national ID or passport numbers. Government guides tell parents which documents to bring; they don't collect them.
 - Each child has their **own separate** calendar, supplies list, government steps and AI suggestions. A family view combines them.
 - Age is calculated automatically and drives the content shown (in weeks for babies, months up to 2 years, then years).
 - Growth tracking with WHO growth charts (P1).
 
 ### 6.3 Calendar and reminders (P0)
-- **Vaccinations (decided):** the source is the **Kuwait Ministry of Health (MOH) national immunisation schedule**, covering every age from birth to 10 years (including school-entry doses). When a child is created, the app generates that schedule for the child's birth date. Parents mark each dose as done (date, clinic) or reschedule. The source and version of the schedule are shown, with a note to confirm with the child's clinic.
+- **Vaccinations (decided):** the source is the **Egyptian Ministry of Health and Population (MOHP) compulsory immunisation schedule**, covering every age from birth to 10 years (including school-entry doses). When a child is created, the app generates that schedule for the child's birth date. Parents mark each dose as done (date, clinic) or reschedule. The source and version of the schedule are shown, with a note to confirm with the child's clinic.
 - **Custom events:** training, classes, birthdays, doctor visits, school events, any activity. Fields: title, child(ren), date/time, repeat, location, notes, reminder time.
 - Views: day, week, month, and per-child filter. Each child has a colour.
 - Push notifications for reminders; both parents receive them (configurable).
@@ -106,8 +106,8 @@ Priorities use **P0** (must have for launch), **P1** (should have), **P2** (nice
 ### 6.4 Supplies tracker (P0)
 - Per-child list of supplies grouped by category: **feeding** (formula/milk type, bottles), **diapering** (diaper brand and size, wipes), **health** (thermometer, nasal aspirator, medicine, saline), **teething** (teethers), **learning and play** (educational toys), **clothing**.
 - Suggested starter list based on the child's age; parents can add, remove or edit items.
-- **Brand suggestions (decided):** for milk/formula, diapers, wipes and baby-care items, the app suggests **brands that are actually sold in Kuwait's big supermarkets** (for example The Sultan Center, LuLu Hypermarket, Carrefour and the co-operative societies). Examples to verify with a store check before launch: diapers — Pampers, Huggies, Molfix, BabyJoy; formula — Aptamil, Bebelac, NAN, S-26, Similac, Enfamil. Brands are listed neutrally (alphabetical, no paid ranking in the MVP), with sizes and stages by age.
-- **Infant formula rule:** formula screens show that breastfeeding is recommended where possible and that a doctor should advise on formula choice, and they carry no promotions or discount codes until the rules on marketing breast-milk substitutes in Kuwait have been checked.
+- **Brand suggestions (decided):** for milk/formula, diapers, wipes and baby-care items, the app suggests **brands that are actually sold in Egypt** (for example at Carrefour, Spinneys, Seoudi, Metro and pharmacies). Published so far, from online listings only: diapers — Pampers, Molfix, Babyfly, Fine Baby; formula — NAN, Hero Baby. The other brands stay hidden until someone checks a shelf. Brands are listed neutrally (alphabetical, no paid ranking in the MVP), with sizes and stages by age.
+- **Infant formula rule:** formula screens show that breastfeeding is recommended where possible and that a doctor should advise on formula choice, and they carry no promotions or discount codes until the rules on marketing breast-milk substitutes in Egypt have been checked.
 - **Gender (decided):** supply suggestions change by gender **only for clothing, milk and diapers** (for example boy/girl diaper ranges and clothing styles, and gender-specific product lines where a brand offers them). Everything else (calendar, health, sleep, learning, activities, guides) is the same for all children.
 - Each item: name, brand, size/type, current quantity, unit, "low" threshold.
 - "Running low" and "missing" reminders. Quick "+ / −" buttons to update quantity.
@@ -116,30 +116,29 @@ Priorities use **P0** (must have for launch), **P1** (should have), **P2** (nice
 
 ### 6.5 Directory and booking (Directory P0, booking P1)
 - Categories: **kids' activities** (sports, swimming, arts, coding, Quran, languages), **nurseries**, **schools**, **hospitals and clinics**, **paediatricians**, **toy stores**, **kids' clothing stores**.
-- Each listing: name (Arabic/English), category, area/governorate, map location, age range, price range, working hours, phone/WhatsApp, Instagram, photos, licence information where applicable.
-- Search and filters: governorate/area, child age, category, price, gender (for gender-specific activities), language, distance.
+- Each listing: name (Arabic/English), category, area/zone, map location, age range, price range, working hours, phone/WhatsApp, Instagram, photos, licence information where applicable.
+- Search and filters: zone/area, child age, category, price, gender (for gender-specific activities), language, distance.
 - **MVP:** read-only listings curated by the team, with call / WhatsApp / directions buttons.
-- **Phase 2 booking:** partners publish time slots or packages; parents pick a child, choose a slot, pay (KNET / Apple Pay / cards) or reserve; booking is added to the child's calendar automatically; cancellation and refund rules per partner; ratings and reviews from verified bookings only.
+- **Phase 2 booking:** partners publish time slots or packages; parents pick a child, choose a slot, pay (cards, mobile wallets, Fawry or InstaPay, to be chosen) or reserve; booking is added to the child's calendar automatically; cancellation and refund rules per partner; ratings and reviews from verified bookings only.
 - Partner portal (web): manage listing, availability, bookings, offers, payouts and reports.
 
 ### 6.6 Government paperwork guides (P0)
 - Step-by-step guides, written in plain Arabic and English, each with: who it applies to (citizens / residents), required documents, where to go (office or e-service), fees if known, typical time, and a checklist.
-- **Audience (decided):** all parents living in Kuwait, whatever their nationality. Each guide has a Kuwaiti-citizen version and a resident (expat) version where the steps differ, and the app picks the right one from the child's nationality group.
+- **Audience (decided):** all parents living in Greater Cairo, whatever their nationality. Each guide has an Egyptian version and a resident (expat) version where the steps differ, and the app picks the right one from the child's nationality group.
 - Proposed first guides (to be verified with official sources before publishing):
-  - Birth notification and birth certificate
-  - Civil ID for a newborn (PACI)
-  - Adding the child to the nationality / citizenship file (Kuwaiti families)
-  - Child's passport
-  - Residency for children of expat families
-  - Health insurance / health card and registering at the local health centre
-  - Nursery and school registration (government and private)
-  - Travel permission or consent documents where required
+  - Birth notification and birth certificate (health office, within 15 days)
+  - Child's passport (Egyptian families, and foreign families through their embassy)
+  - Residency for children of foreign families
+  - Vaccinations at the health unit
+  - Kindergarten and school admission (government, official language and private)
+  - Integrated services card and services for children with disabilities
+  - School inclusion and early intervention
 - Each guide shows its **last verified date** and links to the official source. Content is reviewed regularly because procedures change.
-- Per-child progress tracking and expiry reminders for civil ID and passport (P1).
+- Per-child progress tracking and expiry reminders for passport and residency (P1).
 
 ### 6.7 AI suggestions per child (P0 basic, P1 personalised)
 - AI suggestions appear **inside each section**, always for one specific child, based on age, gender (where relevant) and the profile:
-  - **Activities:** best activities for this age, indoor and outdoor, and suitable ones in Kuwait (heat-aware in summer).
+  - **Activities:** best activities for this age, indoor and outdoor, and suitable ones in Cairo (heat-aware in summer).
   - **Learning:** age-appropriate learning goals and play ideas, Arabic and English language development, early Quran/Islamic learning if the parent opts in.
   - **Health:** upcoming vaccinations, routine check-ups, general well-being tips — never diagnoses.
   - **Sleep:** typical sleep needs and routines by age, from newborn to 10 years.
@@ -172,7 +171,7 @@ Priorities use **P0** (must have for launch), **P1** (should have), **P2** (nice
 | 4 | parent | share the calendar with my spouse | we both stay in sync | P0 |
 | 5 | parent | track diapers and milk and be reminded when they run low | I can buy them before they run out | P0 |
 | 6 | new parent | get a checklist of essentials (thermometer, nasal aspirator, teethers…) for my baby's age | I'm prepared | P0 |
-| 7 | new parent | follow step-by-step guides for the birth certificate and civil ID | I complete the paperwork without confusion | P0 |
+| 7 | new parent | follow step-by-step guides for the birth certificate and passport | I complete the paperwork without confusion | P0 |
 | 8 | parent | get sleep and feeding guidance for my child's exact age | I know what is normal and what to try | P0 |
 | 9 | parent | see AI-suggested activities that suit my 6-year-old | I can plan their week | P0 |
 | 10 | parent | find paediatricians, nurseries and activities near me | I can choose quickly | P0 |
@@ -207,32 +206,32 @@ Priorities use **P0** (must have for launch), **P1** (should have), **P2** (nice
 ## 10. Non-functional requirements
 
 ### 10.1 Language, design and accessibility
-- Arabic is the default; full **right-to-left** layout, Arabic-friendly fonts, Arabic-Indic or Western digits according to the user's choice. English is fully supported left-to-right.
+- Arabic is the default and is written in **Egyptian Arabic** (Ezzo, 29 Dec 2026); full **right-to-left** layout, Arabic-friendly fonts, Arabic-Indic or Western digits according to the user's choice. English is fully supported left-to-right.
 - All content (guides, AI library, listings) exists in both languages. AI answers in the user's chosen language.
 - Accessibility: meets WCAG 2.2 AA (contrast, screen-reader labels in both languages, scalable text, touch targets ≥ 44 px).
 - Dates shown in Gregorian by default, with optional Hijri display.
 
 ### 10.2 Privacy and children's data
 - Children's health and identity data are highly sensitive. Principles: collect the minimum, explain why, and let parents control it.
-- Compliance: Kuwait's **Data Privacy Protection Regulation issued by CITRA** (Communication and Information Technology Regulatory Authority), and any updates to it, plus Apple and Google rules for apps handling children's and health data. Legal review is required before launch.
+- Compliance: Egypt's **Personal Data Protection Law (Law 151 of 2020)** and its executive regulations (Decree 816 of 2025), enforced by the Personal Data Protection Centre (PDPC). The grace period ended on 1 November 2026. Children's and health data count as sensitive: the law asks for a licence or permit, explicit guardian consent, a data protection officer, and a licence for storing data outside Egypt. Plus Apple and Google rules for apps handling children's and health data. Legal review is required before launch.
 - Explicit parental consent at sign-up; clear privacy notice in Arabic and English.
 - Encryption in transit (TLS 1.2+) and at rest; health fields and documents encrypted at the field or file level.
 - Row-level access control: only members of a family can read that family's children's data. Partners only see the booking details they need (child's first name, age, parent contact).
-- **Data residency (decided): local hosting in Kuwait.** All personal data (accounts, children, calendar, supplies) and backups are stored in a data centre inside Kuwait. See section 11 for what this means for the stack.
+- **Data residency (to be decided again for Egypt).** The Kuwait decision was local hosting. Keeping data and backups inside Egypt avoids the cross-border licence, so that is the proposal until Ezzo and the lawyer decide.
 - Parents can export and permanently delete their family's data from within the app.
 - No selling of personal data. No advertising based on children's data. Offers personalisation uses age band and size only, and only with opt-in.
-- AI: send only minimal, de-identified data to the AI provider (age, gender, relevant flags), use providers that do not train on API data, and do not log children's details. This matches the safety approach already in the starter app (redaction of phone numbers, emails and civil ID numbers).
+- AI: send only minimal, de-identified data to the AI provider (age, gender, relevant flags), use providers that do not train on API data, and do not log children's details. This matches the safety approach already in the starter app (redaction of phone numbers, emails and ID numbers).
 
 ### 10.3 Medical and content safety
 - Every health, feeding, sleep and vaccination screen shows a disclaimer: *"This information is general guidance and is not medical advice. Always consult your child's doctor."*
-- The vaccination schedule follows Kuwait Ministry of Health guidance; the version and source are shown, and changes are reviewed by a qualified professional before publishing.
+- The vaccination schedule follows the Egyptian Ministry of Health and Population schedule; the version and source are shown, and changes are reviewed by a qualified professional before publishing.
 - Health content is reviewed by a licensed paediatrician (advisor) before release.
-- AI must recognise urgent symptoms and tell parents to contact a doctor or emergency services (112 in Kuwait) rather than giving advice.
-- Content respects Kuwaiti culture and values.
+- AI must recognise urgent symptoms and tell parents to contact a doctor or emergency services (ambulance 123 in Egypt) rather than giving advice.
+- Content respects Egyptian culture and values.
 
 ### 10.4 Performance (project standard)
 All app work follows the project's performance standard. In summary:
-1. **Database:** index columns used in filters, joins and sorting (e.g. `child_id`, `family_id`, `event_date`, `category`, `area`); consider composite indexes such as `(child_id, event_date)`; check query plans; ship safe, reviewed migrations.
+1. **Database:** index columns used in filters, joins and sorting (e.g. `child_id`, `family_id`, `event_date`, `category`, `governorate`); consider composite indexes such as `(child_id, event_date)`; check query plans; ship safe, reviewed migrations.
 2. **No N+1 queries:** load a child with their events and supplies in one joined or nested query (e.g. Supabase nested selects), not one query per item.
 3. **Fetch only needed columns** for each screen, without dropping fields other features use.
 4. **Paginate** long lists (directory, offers, history) with a stable order plus a tie-breaker (e.g. `ORDER BY created_at DESC, id DESC`).
@@ -250,7 +249,7 @@ Target budgets (proposed): home screen usable in under 3 seconds on a mid-range 
 ### 10.5 Reliability and security
 - Availability target 99.5% for the MVP.
 - Reminders must not be lost: scheduled server-side with retries, not only on the device.
-- Payments (Phase 2) through a licensed Kuwaiti payment gateway supporting KNET; the app never stores card numbers.
+- Payments (Phase 2) through a licensed Egyptian payment gateway; the app never stores card numbers.
 - Security testing (OWASP Top 10, OWASP API Top 10) before launch and before enabling payments.
 - Audit log for admin and partner actions.
 
@@ -259,12 +258,12 @@ Target budgets (proposed): home screen usable in under 3 seconds on a mid-range 
 > Proposal for discussion; the final stack will be decided at the start of development.
 
 - **Mobile app:** cross-platform (React Native/Expo or Flutter) for iOS and Android with full RTL support.
-- **Backend:** Postgres with authentication, row-level security and file storage, **hosted in Kuwait** (decided). Supabase's managed cloud does not offer a Kuwait region, so the options are self-hosting Supabase (open source) or a Node.js API on Postgres on a Kuwait-based provider (a cloud region in Kuwait or a local data centre). Trade-off: self-hosting means we run backups, updates and monitoring ourselves. Postgres fits the relational data (families, children, events, supplies, providers, bookings).
-- **AI and hosting:** the AI provider may be outside Kuwait. Only the minimal data in section 6.7 is sent, and this must be covered in the privacy notice and legal review.
+- **Backend:** Postgres with authentication, row-level security and file storage, **proposed: hosted in Egypt** (to be decided, section 15.2). Supabase's managed cloud has no Egyptian region, so that means self-hosting Supabase (open source) with an Egyptian provider. Trade-off: self-hosting means we run backups, updates and monitoring ourselves. Postgres fits the relational data (families, children, events, supplies, providers, bookings).
+- **AI and hosting:** the AI provider may be outside Egypt. Only the minimal data in section 6.7 is sent, and this must be covered in the privacy notice and legal review.
 - **Notifications:** scheduled jobs plus push (APNs / FCM), with SMS/WhatsApp as an optional channel.
 - **AI:** server-side only, through the OmniRoute gateway already set up in the starter app, with a reviewed content library and child-safety rules.
 - **Admin and partner portals:** web app.
-- **Payments (Phase 2):** Kuwaiti payment gateway with KNET.
+- **Payments (Phase 2):** a licensed Egyptian payment gateway.
 
 ### 11.1 Core data model (simplified)
 
@@ -278,7 +277,7 @@ Target budgets (proposed): home screen usable in under 3 seconds on a mid-range 
 | `supply_item` | id, child_id, category, name, brand_id, size, quantity, unit, low_threshold |
 | `brand` / `product` | brand, product line, category, stage/size, gender (for clothing, milk, diapers), sold_at (supermarkets) |
 | `gov_guide` / `guide_step` / `child_guide_progress` | guide content, steps, per-child status |
-| `provider` | id, category, names (ar/en), area, location, age_range, contact, verified |
+| `provider` | id, category, names (ar/en), zone, area, location, age_range, contact, verified |
 | `offer` | id, provider_id, title (ar/en), age_range, sizes, valid_from, valid_to, code |
 | `booking` (Phase 2) | id, child_id, provider_id, slot, price, discount, commission, status |
 | `ai_content` | id, age_band, section, language, body, reviewed_by, reviewed_at |
@@ -287,12 +286,12 @@ Target budgets (proposed): home screen usable in under 3 seconds on a mid-range 
 
 | Phase | Scope | Indicative duration |
 | --- | --- | --- |
-| 0. Discovery | Validate with 15–20 parents in Kuwait, verify vaccination schedule and government steps, legal review, choose name and stack | 3–4 weeks |
+| 0. Discovery | Validate with 15–20 parents in Cairo, verify vaccination schedule and government steps, legal review, choose name and stack | 3–4 weeks |
 | 1. MVP | Accounts, child profiles, calendar and vaccinations, supplies, government guides, AI tips, read-only directory, admin panel | 10–12 weeks |
 | 2. Marketplace | Partner portal, booking and payment, discounts, reviews, offers from partners, commission | 8–10 weeks |
 | 3. Growth | Premium subscription, personalised plans, reorder links, deeper integrations | Ongoing |
 
-**Team (decided):** the app will be built by Claude through "vibe coding" — Ezzo describes and reviews features, Claude writes the code, tests and pull requests in `i3zzo/kids-app`. Ezzo approves every merge. Things that still need people outside the app: a paediatrician or MOH-based content check, a legal review, store listings (Apple/Google developer accounts), and the Kuwait hosting account.
+**Team (decided):** the app will be built by Claude through "vibe coding" — Ezzo describes and reviews features, Claude writes the code, tests and pull requests in `i3zzo/kids-app`. Ezzo approves every merge. Things that still need people outside the app: a paediatrician or MOH-based content check, a legal review, store listings (Apple/Google developer accounts), and the hosting account.
 
 Durations are rough planning figures, not team estimates.
 
@@ -319,7 +318,17 @@ How it relates to this PRD:
 
 ## 15. Decisions and remaining questions
 
-### 15.1 Decisions (Ezzo, 21 November 2026)
+### 15.0 Decisions (Ezzo, 29 December 2026)
+
+| Question | Decision |
+| --- | --- |
+| Place | **Cairo instead of Kuwait.** Read as Greater Cairo: Cairo, Giza and Qalyubia, in seven zones |
+| Name | **Soghanan · صغنن**, replacing Yahal · ياهل |
+| Arabic | **Egyptian Arabic** everywhere in the app |
+
+These replace anything about Kuwait in 15.1. What changed in the code is in `docs/explain/12-cairo.md`.
+
+### 15.1 Decisions (Ezzo, 21 November 2026, for Kuwait)
 
 | Question | Decision |
 | --- | --- |
@@ -337,22 +346,26 @@ How it relates to this PRD:
 
 ### 15.2 Still open
 
-1. Trademark, App Store / Google Play name, domain and Instagram handle check for **Yahal · ياهل**.
-2. Which Kuwait hosting provider (cloud region in Kuwait or local data centre).
-3. Who checks health content against MOH guidance before launch (a paediatrician advisor is recommended).
-4. Rules on marketing infant formula in Kuwait, before any formula offers or promotions.
+1. Trademark, App Store / Google Play name, domain and Instagram handle check for **Soghanan · صغنن**.
+2. Where the data is hosted. Proposed: inside Egypt, with a local provider still to be chosen. A lawyer should confirm the PDPC licences first.
+3. Who checks health content against the Egyptian schedule and guidance before launch (a paediatrician advisor is recommended).
+4. Rules on marketing infant formula in Egypt, before any formula offers or promotions.
 5. Payment gateway choice (Phase 2).
 
 ## 16. Brand proposal
 
 ### 16.1 Name
 
-**Chosen: Yahal · ياهل** — the Kuwaiti/Gulf word for a child ("ياهل", plural "يهال"). It is short, warm, instantly local, easy to say in both languages, and covers all ages from baby to 10 — not only newborns.
+**Chosen: Soghanan · صغنن** — Egyptian for a tiny, cute little one. Ezzo chose it on 29 Dec 2026 for the move from Kuwait to Cairo.
 
-- **Tagline (AR):** كل شي يخص يهالك… بمكان واحد
+- **Tagline (AR):** كل حاجة تخص صغننك… في مكان واحد
 - **Tagline (EN):** Everything for your little ones, in one place
 
-Alternatives considered (not chosen):
+Also on the Cairo shortlist, not chosen: **Kberna · كبرنا** ("we've grown up") and **Shaqawa · شقاوة** (playful mischief).
+
+**Previous name:** Yahal · ياهل, the Kuwaiti/Gulf word for a child (21 Nov to 29 Dec 2026).
+
+Alternatives considered for Kuwait (not chosen):
 
 | Name | Meaning / why | Watch out |
 | --- | --- | --- |
@@ -370,15 +383,15 @@ Alternatives considered (not chosen):
 
 ![Name and logo options, round 2](brand/options-v2.png)
 
-Before committing: check trademark availability in Kuwait, App Store / Google Play name availability, and the domain and Instagram handle.
+Before committing: check trademark availability in Egypt, App Store / Google Play name availability (not confirmed yet), and the domain and Instagram handle.
 
 ### 16.2 Colours
 
-Inspired by the Gulf sea, the desert and Kuwait's sunshine; friendly but calm enough for health information.
+Inspired by the Nile, the desert and Cairo's sunshine; friendly but calm enough for health information.
 
 | Role | Name | Hex | Use |
 | --- | --- | --- | --- |
-| Primary | Gulf Teal | `#0E7C86` | Buttons, headers, links (4.95:1 contrast on white — passes AA for text) |
+| Primary | Nile Teal | `#0E7C86` | Buttons, headers, links (4.95:1 contrast on white — passes AA for text) |
 | Background | Sand | `#F6E7CF` / `#FFFBF5` | Cards and app background |
 | Accent | Coral | `#FF7A59` | Highlights, reminders, "running low" badges — use **Ink** text on it, not white (white on coral is 2.57:1 and fails) |
 | Accent 2 | Sunshine | `#FFC845` | Achievements, offers, small highlights |
@@ -390,10 +403,10 @@ Suggested fonts: **Tajawal** or **Cairo** for Arabic and matching English (both 
 
 ### 16.3 Logo concept
 
-![Yahal brand board](brand/brand-board.png)
+![Soghanan brand board](brand/soghanan/brand-board.png)
 
-- **Icon** (`docs/brand/logo-icon.svg`): a smiling child's face on Gulf Teal, sitting above a sea wave, with a small **pearl** in the corner as a nod to Kuwait's heritage. Rounded-square shape ready for app stores.
-- **Wordmark:** "ياهل" in Arabic above "Yahal" in English, in Tajawal Bold.
+- **Icon** (`docs/brand/soghanan/logo-icon.svg`): a smiling child's face on Nile Teal, sitting above a Nile wave, with a small **sun** in the corner. Rounded-square shape ready for app stores.
+- **Wordmark:** "صغنن" in Arabic above "Soghanan" in English, in Cairo Bold.
 - This is a starting concept made in code; a designer can refine it before launch (final icon at 1024×1024 for the App Store, adaptive icon for Android).
 
 ---

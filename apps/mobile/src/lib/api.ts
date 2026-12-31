@@ -3,16 +3,17 @@
 // data (e.g. the child's name on an event, the vaccine name on a dose) comes in
 // the same request through Supabase nested selects — no "one query per row".
 import { fetch as streamingFetch } from 'expo/fetch';
+import { mightBeStaleSession, verifyAccount } from './authGuard';
 import { supabase } from './supabase';
 import { tagsForNeed, type PriceUnit, type SpecialNeed } from './places';
 import type { TipSection } from './tips';
 export type { PriceUnit };
 
-export const PRIVACY_VERSION = 'privacy-2026-11-draft';
+export const PRIVACY_VERSION = 'privacy-2026-12-eg-draft';
 
 export type Gender = 'girl' | 'boy';
-export type NationalityGroup = 'kuwaiti' | 'gcc' | 'other';
-export type EventKind = 'activity' | 'training' | 'class' | 'appointment' | 'other';
+export type NationalityGroup = 'egyptian' | 'arab' | 'other';
+export type EventKind = 'activity' | 'training' | 'class' | 'appointment' | 'therapy' | 'other';
 export type DoseStatus = 'due' | 'done' | 'skipped';
 export type Repeat = 'none' | 'daily' | 'weekly' | 'monthly';
 
@@ -63,7 +64,12 @@ export type ChildVaccination = {
 export type ScheduleVersion = { title_ar: string; title_en: string; source_url: string | null; review_note_ar: string | null; review_note_en: string | null };
 
 function check<T>(res: { data: T | null; error: { message: string; code?: string } | null }): T {
-  if (res.error) throw Object.assign(new Error(res.error.message), { code: res.error.code });
+  if (res.error) {
+    // If the account was deleted elsewhere, this signs out (in the background)
+    // and the sign-in screen explains why.
+    if (mightBeStaleSession(res.error.code)) void verifyAccount();
+    throw Object.assign(new Error(res.error.message), { code: res.error.code });
+  }
   return res.data as T;
 }
 
@@ -105,6 +111,45 @@ export async function updateChild(id: string, c: Partial<Omit<Child, 'id'>>) {
 }
 export async function deleteChild(id: string) {
   check(await supabase.from('children').delete().eq('id', id));
+}
+
+// ---------------------------------------------------------------- special needs
+// Optional and private: only the child's own family can read it (RLS), it is
+// never sent to the AI, and it is in the data export. Deleting the child
+// deletes it.
+export const NEEDS = [
+  'autism', 'adhd', 'speech', 'hearing', 'visual', 'physical', 'learning',
+  'down_syndrome', 'developmental_delay', 'chronic', 'other',
+] as const;
+export type Need = (typeof NEEDS)[number];
+export type ChildSupport = { needs: Need[]; notes: string | null; has_disability_card: boolean | null };
+export type ChildSupportRow = ChildSupport & { child_id: string };
+export const EMPTY_SUPPORT: ChildSupport = { needs: [], notes: null, has_disability_card: null };
+
+export async function getChildSupport(childId: string) {
+  const row = check(
+    await supabase.from('child_support').select('needs, notes, has_disability_card').eq('child_id', childId).maybeSingle(),
+  ) as ChildSupport | null;
+  return row ?? EMPTY_SUPPORT;
+}
+/** Every child's support profile in the family (only children that have one). */
+export async function listChildSupport() {
+  return check(await supabase.from('child_support').select('child_id, needs, notes, has_disability_card')) as ChildSupportRow[];
+}
+/** Saves the profile, or removes it when everything is empty (one server call). */
+export async function saveChildSupport(childId: string, s: ChildSupport) {
+  check(
+    await supabase.rpc('save_child_support', {
+      p_child: childId,
+      p_needs: s.needs,
+      p_notes: s.notes ?? '',
+      p_has_disability_card: s.has_disability_card,
+    }),
+  );
+}
+/** PostgREST filter: content for every child, plus content for any of these needs. */
+function needsFilter(needs: Need[]) {
+  return needs.length ? `for_needs.eq.{},for_needs.ov.{${needs.join(',')}}` : 'for_needs.eq.{}';
 }
 
 // ---------------------------------------------------------------- events
@@ -306,8 +351,8 @@ export async function updateSupply(id: string, s: Partial<SupplyInput>) {
 export async function deleteSupply(id: string) {
   check(await supabase.from('supply_items').delete().eq('id', id));
 }
-/** Suggested items for a child's age (in months) and gender. Small public list. */
-export async function listSuggestions(ageMonths: number, gender: Gender) {
+/** Suggested items for a child's age (in months), gender and needs. Small public list. */
+export async function listSuggestions(ageMonths: number, gender: Gender, needs: Need[] = []) {
   return check(
     await supabase
       .from('supply_suggestions')
@@ -315,10 +360,11 @@ export async function listSuggestions(ageMonths: number, gender: Gender) {
       .lte('min_age_months', ageMonths)
       .gte('max_age_months', ageMonths)
       .or(`only_gender.is.null,only_gender.eq.${gender}`)
+      .or(needsFilter(needs))
       .order('sort_order'),
   ) as SupplySuggestion[];
 }
-/** Brands sold in Kuwait, alphabetical (no ranking). */
+/** Brands sold in Egypt, alphabetical (no ranking). */
 export async function listBrands() {
   return check(await supabase.from('brands').select('id, kind, name_ar, name_en, needs_store_check').order('name_en')) as Brand[];
 }
@@ -329,7 +375,7 @@ export async function addSuggestedSupplies(familyId: string, childId: string, li
 }
 
 // ---------------------------------------------------------------- explore
-export type GuideAudience = 'kuwaiti' | 'resident' | 'all';
+export type GuideAudience = 'egyptian' | 'resident' | 'all';
 export type Guide = {
   id: string;
   topic: string;
@@ -380,14 +426,15 @@ export async function setGuideStepDone(familyId: string, childId: string, stepId
 
 export type PlaceCategory = 'medical_centre' | 'activity' | 'nursery' | 'school' | 'hospital' | 'paediatrician' | 'therapy_centre' | 'support_service' | 'toy_store' | 'clothing_store';
 export const PLACE_CATEGORIES: PlaceCategory[] = ['hospital', 'medical_centre', 'paediatrician', 'therapy_centre', 'support_service', 'nursery', 'school', 'activity', 'toy_store', 'clothing_store'];
-export type Governorate = 'capital' | 'hawalli' | 'farwaniya' | 'mubarak_al_kabeer' | 'ahmadi' | 'jahra';
-export const GOVERNORATES: Governorate[] = ['capital', 'hawalli', 'farwaniya', 'mubarak_al_kabeer', 'ahmadi', 'jahra'];
+/** Greater Cairo zones. The database column is still called `governorate`. */
+export type Zone = 'central_cairo' | 'east_cairo' | 'new_cairo' | 'south_cairo' | 'north_cairo' | 'giza' | 'october_zayed';
+export const ZONES: Zone[] = ['central_cairo', 'east_cairo', 'new_cairo', 'south_cairo', 'north_cairo', 'giza', 'october_zayed'];
 export type Place = {
   id: string;
   category: PlaceCategory;
   name_ar: string;
   name_en: string;
-  governorate: Governorate;
+  governorate: Zone;
   area_ar: string | null;
   area_en: string | null;
   description_ar: string | null;
@@ -401,8 +448,8 @@ export type Place = {
   hours_en: string | null;
   verified_on: string | null;
   address: string | null;
-  price_min_kwd: number | null;
-  price_max_kwd: number | null;
+  price_min_egp: number | null;
+  price_max_egp: number | null;
   price_unit: PriceUnit | null;
   price_note_ar: string | null;
   price_note_en: string | null;
@@ -413,11 +460,11 @@ export type Place = {
 };
 export const PLACES_PAGE = 20;
 
-/** One page of the directory. Uses the (category, governorate, name) index, or (category, name) for all governorates. */
-export async function listPlaces(opts: { category: PlaceCategory; governorate: Governorate | null; search: string; page: number; need?: SpecialNeed | 'any' | null }) {
+/** One page of the directory. Uses the (category, governorate, name) index, or (category, name) for all zones. */
+export async function listPlaces(opts: { category: PlaceCategory; governorate: Zone | null; search: string; page: number; need?: SpecialNeed | 'any' | null }) {
   let q = supabase
     .from('places')
-    .select('id, category, name_ar, name_en, governorate, area_ar, area_en, description_ar, description_en, phone, whatsapp, instagram, website, maps_url, hours_ar, hours_en, verified_on, address, price_min_kwd, price_max_kwd, price_unit, price_note_ar, price_note_en, source_checked_on, special_needs_services, special_needs_note_ar, special_needs_note_en')
+    .select('id, category, name_ar, name_en, governorate, area_ar, area_en, description_ar, description_en, phone, whatsapp, instagram, website, maps_url, hours_ar, hours_en, verified_on, address, price_min_egp, price_max_egp, price_unit, price_note_ar, price_note_en, source_checked_on, special_needs_services, special_needs_note_ar, special_needs_note_en')
     .eq('category', opts.category);
   // 'any' = places with any special-needs tag; a need = places tagged with it (or with "all disabilities").
   if (opts.need === 'any') q = q.neq('special_needs_services', '{}');
@@ -464,7 +511,7 @@ export type KidsEvent = {
   title_en: string;
   venue_ar: string | null;
   venue_en: string | null;
-  governorate: Governorate | null;
+  governorate: Zone | null;
   area_ar: string | null;
   area_en: string | null;
   description_ar: string | null;
@@ -473,8 +520,8 @@ export type KidsEvent = {
   ends_on: string;
   hours_ar: string | null;
   hours_en: string | null;
-  price_min_kwd: number | null;
-  price_max_kwd: number | null;
+  price_min_egp: number | null;
+  price_max_egp: number | null;
   price_note_ar: string | null;
   price_note_en: string | null;
   url: string | null;
@@ -488,7 +535,7 @@ export async function listKidsEvents(todayDay: string, page = 0) {
   return check(
     await supabase
       .from('kids_events')
-      .select('id, title_ar, title_en, venue_ar, venue_en, governorate, area_ar, area_en, description_ar, description_en, starts_on, ends_on, hours_ar, hours_en, price_min_kwd, price_max_kwd, price_note_ar, price_note_en, url, source_checked_on, verified_on')
+      .select('id, title_ar, title_en, venue_ar, venue_en, governorate, area_ar, area_en, description_ar, description_en, starts_on, ends_on, hours_ar, hours_en, price_min_egp, price_max_egp, price_note_ar, price_note_en, url, source_checked_on, verified_on')
       .gte('ends_on', todayDay)
       .order('ends_on')
       .order('starts_on')
@@ -523,7 +570,7 @@ export type Tip = {
   body_en: string;
 };
 /** Reviewed tips for a child's age (in months) and gender. Small public list. */
-export async function listTips(ageMonths: number, gender: Gender) {
+export async function listTips(ageMonths: number, gender: Gender, needs: Need[] = []) {
   return check(
     await supabase
       .from('tips')
@@ -531,6 +578,7 @@ export async function listTips(ageMonths: number, gender: Gender) {
       .lte('min_age_months', ageMonths)
       .gte('max_age_months', ageMonths)
       .or(`only_gender.is.null,only_gender.eq.${gender}`)
+      .or(needsFilter(needs))
       .order('sort_order'),
   ) as Tip[];
 }
@@ -581,7 +629,7 @@ export async function streamTipsAI(childId: string, section: TipSection, lang: '
 }
 
 // ---------------------------------------------------------------- privacy
-/** Everything Yahal holds about this parent and their family, as one object. */
+/** Everything we hold about this parent and their family, as one object. */
 export async function exportMyData() {
   return check(await supabase.rpc('export_my_data')) as Record<string, unknown>;
 }

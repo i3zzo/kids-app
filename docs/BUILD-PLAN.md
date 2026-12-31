@@ -1,4 +1,6 @@
-# Yahal · ياهل — Build plan (MVP)
+# Soghanan · صغنن — Build plan (MVP)
+
+> **29 December 2026:** the app moved from Kuwait to Greater Cairo and was renamed from Yahal. The feature list below is updated. Hosting and costs (section 5) were worked out for Kuwait and need new quotes for Egypt.
 
 | | |
 | --- | --- |
@@ -21,14 +23,14 @@ This document answers five questions before building starts:
 
 | # | Feature | What the parent can do |
 | --- | --- | --- |
-| 1 | **Sign-in and family** | Sign in with a Kuwaiti mobile number and a one-time code; create a family; invite the second parent. |
+| 1 | **Sign-in and family** | Sign in with an Egyptian mobile number and a one-time code; create a family; invite the second parent. |
 | 2 | **Arabic / English** | Use the whole app in Arabic (right-to-left) or English; switch any time. |
 | 3 | **Child profiles** | Add several children with first name, birth date, gender and optional basics (photo, blood type, allergies, conditions, doctor, nursery/school, sizes). No ID numbers. |
 | 4 | **Calendar** | See each child's events by day, week or month; add training, classes, appointments or any activity; repeat events; reminders for both parents. |
-| 5 | **Vaccinations (MOH)** | Get the Kuwait MOH vaccination schedule generated for each child from birth to 10; mark doses done or reschedule; reminders before each dose. |
+| 5 | **Vaccinations (MOHP)** | Get the Egyptian compulsory vaccination schedule generated for each child from birth to 10; mark doses done or reschedule; reminders before each dose. |
 | 6 | **Supplies tracker** | Keep a per-child list (milk, diapers, wipes, thermometer, nasal aspirator, teethers, educational toys, clothing); set a "low" level; get "running low" and "missing" reminders. |
-| 7 | **Suggested supplies and brands** | See an age-based starter list with brands sold in Kuwait's big supermarkets; clothing, milk and diapers adapt to the child's gender. |
-| 8 | **Government guides** | Read step-by-step guides (birth certificate, civil ID, passport, residency, health centre, nursery/school registration) for Kuwaitis and residents, with document checklists. |
+| 7 | **Suggested supplies and brands** | See an age-based starter list with brands sold in Egypt; clothing, milk and diapers adapt to the child's gender. |
+| 8 | **Government guides** | Read step-by-step guides (birth certificate, passport, residency, vaccinations, school admission, disability card) for Egyptians and foreign residents, with document checklists. |
 | 9 | **AI tips per child** | Get tips for each child by age: activities, learning, health, sleep and feeding, built on a reviewed content library. |
 | 10 | **Directory (read-only)** | Search and filter activities, nurseries, schools, hospitals, paediatricians, toy and clothing stores; call, WhatsApp or open the map. |
 | 11 | **Offers (curated)** | See toy and kids' clothing offers added by our team, filtered by age, size and gender (no formula promotions). |
@@ -40,7 +42,7 @@ This document answers five questions before building starts:
 
 | Phase | Feature | Why it waits |
 | --- | --- | --- |
-| **2** | Booking and payment (KNET, Apple Pay, cards) | Needs signed partners, a payment gateway and legal review. |
+| **2** | Booking and payment (cards, wallets) | Needs signed partners, a payment gateway and legal review. |
 | **2** | Partner portal (listings, availability, bookings, payouts) | Comes with booking. |
 | **2** | Commissions, incl. doctors and clinics | Needs Ministry of Health and legal checks. |
 | **2** | Partner exclusive discounts and promo codes | Comes with partners. |
@@ -50,7 +52,7 @@ This document answers five questions before building starts:
 | **2** | Growth charts (weight, height) | Nice to have; not essential at launch. |
 | **2** | Usage prediction for supplies ("diapers run out in ~4 days") | Needs usage history. |
 | **2** | Sync with the phone's calendar | Not essential for launch. |
-| **2** | Expiry reminders for civil ID and passport | Needs the expiry date only (no numbers); after the guides prove useful. |
+| **2** | Expiry reminders for passport and residency | Needs the expiry date only (no numbers); after the guides prove useful. |
 | **3** | Premium family subscription | After the free app has users. |
 | **3** | Reorder links to partner stores | Needs store partnerships. |
 | **3** | Personalised offers by size and age | Needs partners and consent design. |
@@ -61,7 +63,7 @@ This document answers five questions before building starts:
 
 ## 2. Screen map and navigation
 
-![Yahal screen map](diagrams/screen-map.png)
+![Soghanan screen map](diagrams/screen-map.png)
 
 *Source: [`diagrams/screen-map.mmd`](diagrams/screen-map.mmd) (Mermaid). Dashed red boxes are Phase 2.*
 
@@ -151,7 +153,7 @@ These rules are enforced **in the database** (row-level security), not only in t
 | --- | --- | --- | --- |
 | Parent account | Name, mobile number, language, notification settings | 🟠 | Phone used for sign-in only. |
 | Family links | Which parents and children belong together, roles | 🟠 | |
-| Child basics | First name, birth date, gender, nationality group (Kuwaiti/GCC/other) | 🟠 | Needed for schedules, tips and guides. |
+| Child basics | First name, birth date, gender, nationality group (Egyptian/other Arab/other) | 🟠 | Needed for schedules, tips and guides. |
 | Child health | Blood type, allergies, chronic conditions, doctor's name, vaccination records | 🔴 | Field-level encryption. |
 | Child photo | Profile picture | 🔴 | Private storage, short-lived links, optional. |
 | Child sizes | Clothing, shoe and diaper size | 🟠 | Used for supplies and offers. |
@@ -167,18 +169,18 @@ These rules are enforced **in the database** (row-level security), not only in t
 
 ### 4.3 What we do **not** store
 
-- Civil ID, passport or nationality-file numbers, or scans of documents.
+- National ID or passport numbers, or scans of documents.
 - Exact home addresses or live location (the map uses the location only on the phone, while searching).
 - Card numbers (Phase 2 payments go through a licensed gateway).
 - Children's chats or messages (no child-facing features in the MVP).
 
 ### 4.4 Rules that apply to all personal and sensitive data
 
-- Stored **in Kuwait** (decided), including backups.
+- Stored **in Egypt** (proposed, to be decided), including backups.
 - Encrypted in transit (TLS) and at rest; 🔴 fields also encrypted at field level.
 - Parents can export or permanently delete their family's data from the app; deletion removes backups within a set period (e.g. 30 days).
-- The AI only receives the child's first name, age, gender and the basics needed for a tip, and the redaction module removes phone numbers, emails and civil ID numbers if typed by mistake.
-- Legal review against Kuwait's CITRA Data Privacy Protection Regulation and CITRA's cloud and data-classification rules before launch.
+- The AI only receives the child's first name, age, gender and the basics needed for a tip, and the redaction module removes phone numbers, emails and ID numbers if typed by mistake.
+- Legal review against Egypt's Personal Data Protection Law (Law 151 of 2020) and its 2025 regulations before launch: licence or permit for children's and health data, guardian consent, a data protection officer, and a licence for any storage outside Egypt.
 
 ---
 
@@ -190,27 +192,27 @@ These rules are enforced **in the database** (row-level security), not only in t
 | --- | --- | --- |
 | **Mobile app** | **React Native with Expo** (TypeScript) | One code base for iOS and Android; built-in right-to-left support; over-the-air updates for quick fixes; the same language (JavaScript/TypeScript) as the existing starter server and the admin web app, so one person (and Claude) can work on everything; very large library ecosystem; works well for AI-assisted ("vibe") coding. |
 | **Admin panel** | Next.js (React) web app | Shares code, types and translations with the mobile app. |
-| **Backend** | **Self-hosted Supabase** (Postgres, Auth with phone sign-in, Storage, row-level security) | Gives us a ready-made sign-in, database and file storage with security rules in the database. Self-hosted because the decision is to keep data in Kuwait, and Supabase's managed cloud has no Kuwait region. |
+| **Backend** | **Self-hosted Supabase** (Postgres, Auth with phone sign-in, Storage, row-level security) | Gives us a ready-made sign-in, database and file storage with security rules in the database. Self-hosted so the data can stay in the country: Supabase's managed cloud has no Egyptian region. |
 | **Database** | **PostgreSQL** | Relational data fits well (families → children → events/supplies); strong row-level security; indexes and query plans per the performance standard. |
-| **Server / hosting** | A cloud region in Kuwait — **Google Cloud's Kuwait region** or **Microsoft Azure's Kuwait region** — or a local Kuwaiti data centre if neither fits | Both have announced Kuwait regions ([Google](https://cloud.google.com/blog/products/infrastructure/bringing-a-new-google-cloud-region-to-kuwait/), [Microsoft](https://datacenterdynamics.com/en/news/microsoft-to-develop-azure-cloud-region-in-kuwait)). Before signing up, confirm the region is live and which services it offers. |
+| **Server / hosting** | An Egyptian data centre or cloud provider, **still to be chosen** | Keeping data in Egypt avoids the cross-border licence in the data protection law. No provider has been compared yet. |
 | **Scheduled reminders** | Postgres-based job queue (e.g. pg-boss) + Expo push notifications | Reminders are scheduled on the server so they are never lost. |
 | **AI** | OmniRoute gateway from the starter app, with a pinned model | Already built with child-safety rules and streaming. |
 | **Monitoring** | Sentry (errors), uptime checks | Free tiers are enough for the MVP. |
 
 **Why not Flutter?** Flutter is also a strong choice, with excellent performance and RTL support. We recommend Expo because it uses the same language as the rest of the stack (server, admin panel, existing starter app), which means less to maintain. It also has over-the-air updates, and its React ecosystem is the one AI coding tools know best. Flutter would need a separate language (Dart) for the app only.
 
-**Trade-off of self-hosting:** we are responsible for updates, backups and monitoring of the database and Supabase services. The plan includes automated daily backups (kept in Kuwait), monthly restore tests and security updates.
+**Trade-off of self-hosting:** we are responsible for updates, backups and monitoring of the database and Supabase services. The plan includes automated daily backups (kept with the database), monthly restore tests and security updates.
 
 ### 5.2 Expected monthly cost (MVP, up to about 5,000 families)
 
-> **These are estimates, not quotes.** They are based on typical published prices for similar services in other regions. Prices for the Kuwait regions were not checked here and may be higher. Confirm with the provider before deciding. 1 KWD ≈ 3.25 USD.
+> **These are estimates, not quotes.** They are based on typical published prices for similar services in other regions. Prices for Egyptian providers and Egyptian SMS were not checked. Confirm with the provider before deciding.
 
 | Item | Estimate (USD / month) | Notes |
 | --- | --- | --- |
 | Main server (4 vCPU, 16 GB RAM) running Supabase + Postgres | 120 – 200 | One server is enough for the MVP. |
-| Backups + file storage (photos), ~100 GB | 5 – 20 | Kept in Kuwait. |
+| Backups + file storage (photos), ~100 GB | 5 – 20 | Kept with the database. |
 | Data transfer / CDN for images and app content | 10 – 40 | Images in WebP/AVIF keep this low. |
-| SMS for sign-in codes | 50 – 200 | Biggest variable cost: depends on sign-ups and SMS price in Kuwait (WhatsApp codes can be cheaper). |
+| SMS for sign-in codes | 50 – 200 | Biggest variable cost: depends on sign-ups and SMS price in Egypt (WhatsApp codes can be cheaper). |
 | AI tips (via OmniRoute to the chosen model) | 20 – 100 | Low, because most tips come from the reviewed library and are cached. |
 | Expo EAS (app builds and updates) | 0 – 19 | Free tier may be enough at first. |
 | Push notifications (Expo / Apple / Google) | 0 | Free. |
@@ -218,7 +220,7 @@ These rules are enforced **in the database** (row-level security), not only in t
 | Apple developer account | ~8 | 99 USD per year. |
 | Google Play developer account | ~0 | 25 USD once. |
 | Domain + email | 5 – 15 | |
-| **Total** | **≈ 220 – 630 USD** (**≈ 70 – 195 KWD**) | Most likely ≈ 300 – 400 USD while the user base is small. |
+| **Total** | **≈ 220 – 630 USD** | Most likely ≈ 300 – 400 USD while the user base is small. |
 
 **Not included:** legal review, a health-content reviewer, design polish, marketing, and a staging server (adds about 40–80 USD/month if we want a full copy for testing; a smaller one is enough).
 
@@ -240,7 +242,4 @@ Each step is a pull request for Ezzo to review and merge.
 
 ## Sources
 
-- Google Cloud — [Bringing a new Google Cloud region to Kuwait](https://cloud.google.com/blog/products/infrastructure/bringing-a-new-google-cloud-region-to-kuwait/)
-- DatacenterDynamics — [Microsoft to develop Azure cloud region in Kuwait](https://datacenterdynamics.com/en/news/microsoft-to-develop-azure-cloud-region-in-kuwait)
-- Al Tamimi & Co. — [Cloud Computing & Data Classification in the State of Kuwait](https://www.tamimi.com/law-update-articles/cloud-computing-data-classification-in-the-state-of-kuwait)
-- CITRA — [Data Classification Policy](https://www.citra.gov.kw/sites/en/LegalReferences/Data_Classification.pdf)
+- A&O Shearman and Kennedys, briefings on Egypt's Personal Data Protection Law and its executive regulations (read 29 December 2026; a lawyer should confirm)

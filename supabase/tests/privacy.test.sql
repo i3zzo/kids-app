@@ -4,10 +4,10 @@ create extension if not exists pgtap with schema extensions;
 select plan(16);
 
 insert into auth.users (id, phone, aud, role) values
-  ('a1000000-0000-0000-0000-000000000001', '96599991001', 'authenticated', 'authenticated'),  -- owner
-  ('a1000000-0000-0000-0000-000000000002', '96599991002', 'authenticated', 'authenticated'),  -- co-parent
-  ('a1000000-0000-0000-0000-000000000003', '96599991003', 'authenticated', 'authenticated'),  -- other family
-  ('a1000000-0000-0000-0000-000000000004', '96599991004', 'authenticated', 'authenticated');  -- staff
+  ('a1000000-0000-0000-0000-000000000001', '201099991001', 'authenticated', 'authenticated'),  -- owner
+  ('a1000000-0000-0000-0000-000000000002', '201099991002', 'authenticated', 'authenticated'),  -- co-parent
+  ('a1000000-0000-0000-0000-000000000003', '201099991003', 'authenticated', 'authenticated'),  -- other family
+  ('a1000000-0000-0000-0000-000000000004', '201099991004', 'authenticated', 'authenticated');  -- staff
 
 set local role authenticated;
 -- Owner: family, a child, an event, a supply item
@@ -31,12 +31,12 @@ insert into public.children (family_id, first_name, birth_date, gender) values (
 -- Export, as the owner
 select set_config('request.jwt.claims', '{"sub":"a1000000-0000-0000-0000-000000000001","role":"authenticated"}', true);
 create temp table ex on commit drop as select public.export_my_data() as j;
-select is((select j -> 'account' ->> 'phone' from ex), '+96599991001', 'export holds my own phone number');
+select is((select j -> 'account' ->> 'phone' from ex), '+201099991001', 'export holds my own phone number');
 select is((select jsonb_array_length(j -> 'children') from ex), 1, 'export holds my family''s child');
 select is((select j -> 'children' -> 0 ->> 'first_name' from ex), 'Lulu', '... and it is my child, not another family''s');
 select is((select jsonb_array_length(j -> 'calendar_events') + jsonb_array_length(j -> 'supplies') from ex), 2, 'export holds the calendar and supplies');
 select is((select jsonb_array_length(j -> 'parents') from ex), 2, 'export lists both parents');
-select ok((select (j::text not like '%96599991002%') from ex), 'export does not reveal the other parent''s phone');
+select ok((select (j::text not like '%201099991002%') from ex), 'export does not reveal the other parent''s phone');
 select ok((select (j::text not like '%Secret%') from ex), 'nothing from another family is in the export');
 select ok((select jsonb_array_length(j -> 'vaccinations') > 0 from ex), 'export holds the vaccination schedule');
 

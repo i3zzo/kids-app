@@ -1,7 +1,7 @@
-# Yahal · ياهل
+# Soghanan · صغنن
 
-A family organiser for parents in Kuwait: each child's profile, a shared
-calendar, and the Ministry of Health vaccination schedule, in Arabic and
+A family organiser for parents in Greater Cairo: each child's profile, a shared
+calendar, and the Egyptian vaccination schedule, in Egyptian Arabic and
 English. See [`docs/PRD.md`](docs/PRD.md) and [`docs/BUILD-PLAN.md`](docs/BUILD-PLAN.md).
 
 ![Home, calendar, vaccinations and family screens](docs/screenshots/overview.webp)
@@ -50,7 +50,7 @@ kids-app/
   "anon" key, from environment variables. The service key, database password
   and SMS provider token stay on the server.
 - **Children's data is basic only:** first name, birth date, gender, optional
-  nationality group and a calendar colour. No civil ID or passport numbers.
+  nationality group and a calendar colour. No national ID or passport numbers.
 
 ## Run it on your computer
 
@@ -68,7 +68,7 @@ npm install
 npx expo start              # press "w" for web, or scan the QR code with Expo Go
 ```
 
-Sign in with the test number **5000 0001** (or 5000 0002 / 5000 0003) and the
+Sign in with the test number **010 0000 0001** (or 010 0000 0002 / 010 0000 0003) and the
 code **123456**. Test numbers only work on the local server; no SMS is sent.
 
 ### Checks

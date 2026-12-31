@@ -4,14 +4,14 @@ create extension if not exists pgtap with schema extensions;
 select plan(6);
 
 set local role anon;
-select is((select count(*)::int from public.tips), 40, 'visitors can read the 40 published tips');
-select is((select count(*)::int from public.tips where 7 between min_age_months and max_age_months), 5,
+select is((select count(*)::int from public.tips where for_needs = '{}'), 40, 'visitors can read the 40 published general tips');
+select is((select count(*)::int from public.tips where for_needs = '{}' and 7 between min_age_months and max_age_months), 5,
   'a 7-month-old has one tip for each of the 5 sections');
 reset role;
 
 insert into auth.users (id, phone, aud, role) values
-  ('cccccccc-0000-0000-0000-000000000001', '96599990031', 'authenticated', 'authenticated'),
-  ('cccccccc-0000-0000-0000-000000000002', '96599990032', 'authenticated', 'authenticated');
+  ('cccccccc-0000-0000-0000-000000000001', '201099990031', 'authenticated', 'authenticated'),
+  ('cccccccc-0000-0000-0000-000000000002', '201099990032', 'authenticated', 'authenticated');
 insert into public.staff (user_id, role, display_name) values ('cccccccc-0000-0000-0000-000000000001', 'editor', 'Ed');
 
 select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-0000-0000-000000000001","role":"authenticated"}', true);

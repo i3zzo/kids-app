@@ -1,5 +1,6 @@
 'use client';
 // Staff accounts (super admin only; the database refuses everyone else).
+import { egyptMobile, isEgyptMobile } from '@/lib/phone';
 import { useEffect, useState } from 'react';
 import { useStaff } from '@/components/Shell';
 import { errorText, supabase, type StaffRole } from '@/lib/supabase';
@@ -25,8 +26,7 @@ export default function Staff() {
   }, []);
 
   async function add() {
-    const digits = phone.replace(/\D/g, '').replace(/^965/, '');
-    const { error } = await supabase.rpc('add_staff', { staff_phone: '965' + digits, new_role: role, name: name.trim() });
+    const { error } = await supabase.rpc('add_staff', { staff_phone: egyptMobile(phone), new_role: role, name: name.trim() });
     setMsg(error ? { ok: false, text: errorText(error) } : { ok: true, text: 'Added.' });
     if (!error) { setPhone(''); setName(''); }
     load();
@@ -42,10 +42,10 @@ export default function Staff() {
       <h1>Staff</h1>
       <p className="hint">The person must sign in to the admin panel once with their phone before you can add them. You can&apos;t change your own role, so the team can never be left without a super admin by mistake.</p>
       <div className="card grid">
-        <label>Phone<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="5XXX XXXX" /></label>
+        <label>Phone<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01X XXXX XXXX" /></label>
         <label>Name<input value={name} onChange={(e) => setName(e.target.value)} /></label>
         <label>Role<select value={role} onChange={(e) => setRole(e.target.value as StaffRole)}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></label>
-        <div className="actions"><button onClick={add} disabled={!name.trim() || phone.replace(/\D/g, '').length < 8}>Add</button></div>
+        <div className="actions"><button onClick={add} disabled={!name.trim() || !isEgyptMobile(phone)}>Add</button></div>
       </div>
       {msg ? <p className={msg.ok ? 'ok' : 'error'}>{msg.text}</p> : null}
       <table>

@@ -2,6 +2,8 @@
 // Sign-in (phone + SMS code, through Supabase Auth) and the side menu.
 // Shows only to staff. The menu hides what a role can't use, but the database
 // is what actually enforces the role.
+import { APP_NAME } from '@/lib/brand';
+import { egyptMobile, isEgyptMobile } from '@/lib/phone';
 import type { Session } from '@supabase/supabase-js';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -52,7 +54,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main className="center">
         <div className="card narrow">
           <h1>Not a staff account</h1>
-          <p>This phone number isn&apos;t on the Yahal team. Ask a super admin to add you, then sign in again.</p>
+          <p>This phone number isn&apos;t on the {APP_NAME} team. Ask a super admin to add you, then sign in again.</p>
           <button onClick={() => supabase.auth.signOut()}>Sign out</button>
         </div>
       </main>
@@ -62,7 +64,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <RoleCtx.Provider value={{ role, userId: session.user.id }}>
       <div className="layout">
         <nav>
-          <div className="brand">Yahal · Admin</div>
+          <div className="brand">{APP_NAME} · Admin</div>
           {MENU.filter((m) => !m.roles || m.roles.includes(role)).map((m) => (
             <Link key={m.href} href={m.href} className={path === m.href || path + '/' === m.href ? 'active' : ''}>
               {m.label}
@@ -85,7 +87,7 @@ function SignIn() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const e164 = '+965' + phone.replace(/\D/g, '').replace(/^965/, '');
+  const e164 = '+' + egyptMobile(phone);
 
   async function send() {
     setBusy(true);
@@ -106,11 +108,11 @@ function SignIn() {
   return (
     <main className="center">
       <div className="card narrow">
-        <h1>Yahal admin</h1>
+        <h1>{APP_NAME} admin</h1>
         {!sent ? (
           <>
-            <label>Kuwaiti mobile number<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="5XXX XXXX" inputMode="tel" data-testid="phone" /></label>
-            <button onClick={send} disabled={busy || phone.replace(/\D/g, '').length < 8} data-testid="send">Send code</button>
+            <label>Egyptian mobile number<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01X XXXX XXXX" inputMode="tel" data-testid="phone" /></label>
+            <button onClick={send} disabled={busy || !isEgyptMobile(phone)} data-testid="send">Send code</button>
           </>
         ) : (
           <>

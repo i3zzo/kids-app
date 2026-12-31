@@ -1,5 +1,7 @@
 # Step 5 explained: Explore — government guides, directory and offers
 
+> **Changed on 29 December 2026:** the app is now **Soghanan · صغنن**, for Greater Cairo. This page describes the step as it was first built, for Kuwait. What is different now is in [`12-cairo.md`](12-cairo.md).
+
 *Written for Ezzo, in plain language. Date: 21 November 2026.*
 
 ## What a parent can do now

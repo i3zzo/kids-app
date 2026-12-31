@@ -10,8 +10,8 @@ select is(
   '', 'every table in the public schema has Row Level Security switched on');
 
 insert into auth.users (id, phone, aud, role) values
-  ('b1000000-0000-0000-0000-000000000001', '96599992001', 'authenticated', 'authenticated'),
-  ('b1000000-0000-0000-0000-000000000002', '96599992002', 'authenticated', 'authenticated');
+  ('b1000000-0000-0000-0000-000000000001', '201099992001', 'authenticated', 'authenticated'),
+  ('b1000000-0000-0000-0000-000000000002', '201099992002', 'authenticated', 'authenticated');
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"b1000000-0000-0000-0000-000000000002","role":"authenticated"}', true);
 select public.create_family('Other', 'privacy-2026-11-draft');
@@ -24,8 +24,8 @@ select is((select count(distinct child_id)::int from public.my_children_tips()),
 select is((select count(*)::int from public.my_children_tips()), 5, 'a 7-month-old gets one tip per section');
 
 reset role;
--- Pretend it is 18:30 in Kuwait for the supplies job.
-create or replace function public.kuwait_now() returns timestamp language sql stable as $$ select current_date + time '18:30' $$;
+-- Pretend it is 18:30 in Cairo for the supplies job.
+create or replace function public.cairo_now() returns timestamp language sql stable as $$ select current_date + time '18:30' $$;
 -- The real cron job may already have run today on this database.
 delete from public.job_runs where job = 'supply_low';
 insert into public.device_tokens (token, user_id, platform) values ('ExponentPushToken[launchtest]', 'b1000000-0000-0000-0000-000000000001', 'ios');

@@ -3,6 +3,7 @@
 //   signed in, no family → (onboarding): create/join family, first child
 //   ready                → (tabs) + detail screens
 // This only controls navigation. Data protection lives in the database.
+import { APP_NAME } from '@/lib/brand';
 import { LocaleProvider, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -61,7 +62,7 @@ function Gate() {
     // Same look as the phone's launch screen, so there's no jump between them.
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 24, backgroundColor: colors.teal }}>
-        <Image source={require('../../assets/splash-logo.png')} style={{ width: 200, height: 200 }} accessibilityIgnoresInvertColors alt="Yahal" />
+        <Image source={require('../../assets/splash-logo.png')} style={{ width: 200, height: 200 }} accessibilityIgnoresInvertColors alt={APP_NAME.en} />
         <ActivityIndicator color={colors.white} accessibilityLabel={t.loading} />
       </View>
     );

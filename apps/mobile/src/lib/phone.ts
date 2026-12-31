@@ -1,5 +1,5 @@
-// Kuwaiti mobile numbers: 8 digits, starting with 4, 5, 6 or 9.
-// We accept spaces, a leading 00965/+965, and Arabic-Indic digits (٠١٢…).
+// Egyptian mobile numbers: 010, 011, 012 or 015 and 8 more digits.
+// We accept spaces, a leading 0020/+20, a missing first 0, and Arabic-Indic digits (٠١٢…).
 
 const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
@@ -11,11 +11,8 @@ export function normaliseDigits(input: string): string {
   });
 }
 
-/** Returns "+965XXXXXXXX" or null if it isn't a valid Kuwaiti mobile number. */
-export function toKuwaitE164(input: string): string | null {
-  let digits = normaliseDigits(input).replace(/[^\d]/g, '');
-  if (digits.startsWith('00965')) digits = digits.slice(5);
-  else if (digits.startsWith('965') && digits.length === 11) digits = digits.slice(3);
-  if (!/^[4569]\d{7}$/.test(digits)) return null;
-  return `+965${digits}`;
+/** Returns "+201XXXXXXXXX" or null if it isn't a valid Egyptian mobile number. */
+export function toEgyptE164(input: string): string | null {
+  const digits = normaliseDigits(input).replace(/[^\d]/g, '').replace(/^(?:00)?20(?=0?1)/, '').replace(/^0/, '');
+  return /^1[0125]\d{8}$/.test(digits) ? `+20${digits}` : null;
 }
