@@ -2,7 +2,7 @@
 // The app reads this to decide which screens to show. It is NOT a security
 // check — the database enforces who can see what.
 import type { Session } from '@supabase/supabase-js';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { forgetThisPhone, forgetThisPhoneLocally } from './notifications';
 import { deleteMyAccount } from './api';
 import { verifyAccount } from './authGuard';
@@ -33,6 +33,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [membership, setMembership] = useState<Membership | null | undefined>(undefined);
   const [hasChildren, setHasChildren] = useState<boolean | undefined>(undefined);
   const [loadFailed, setLoadFailed] = useState(false);
+  // The account whose family is on screen now (undefined: none loaded yet).
+  const loadedFor = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -49,6 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     if (!userId) {
+      loadedFor.current = undefined;
       setMembership(null);
       setHasChildren(undefined);
       return;
@@ -66,6 +69,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (m.error) throw m.error;
     if (c.error) throw c.error;
     setLoadFailed(false);
+    loadedFor.current = userId;
     const row = m.data as unknown as { family_id: string; role: FamilyRole; families: { name: string } | null } | null;
     setMembership(row ? { familyId: row.family_id, role: row.role, familyName: row.families?.name ?? '' } : null);
     setHasChildren((c.data?.length ?? 0) > 0);
@@ -73,15 +77,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (session === undefined) return;
-    setMembership(undefined);
+    // Supabase sends a new session for the same parent whenever the sign-in is
+    // renewed or the browser tab is opened again. Then reload quietly: going
+    // back to "loading" would close the open screen and lose a half-filled form.
+    const alreadyLoaded = () => userId !== undefined && loadedFor.current === userId;
+    if (!alreadyLoaded()) setMembership(undefined);
     // If the server can't be reached, don't pretend the parent has no family
     // (that would send them to "Create family"). Show a retry screen instead.
     refresh().catch(async () => {
       // Signed out because the account is gone: the sign-in screen shows why.
       if (await verifyAccount()) return;
-      setLoadFailed(true);
+      if (!alreadyLoaded()) setLoadFailed(true);
     });
-  }, [session, refresh]);
+  }, [session, userId, refresh]);
 
   const signOut = useCallback(async () => {
     // Stop reminders for this account on this phone first (needs the session).
